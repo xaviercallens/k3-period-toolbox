@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "k3-period-toolbox: certified monodromy and lattice tools for K3 Picard–Fuchs operators"
+message: >-
+  If you use this software, please cite it as below. Its outputs are exploratory
+  computations and recognitions, not theorems about the geometry; see the README.
+type: software
+authors:
+  - given-names: Xavier
+    family-names: Callens
+repository-code: "https://github.com/xaviercallens/k3-period-toolbox"
+license: MIT
+keywords:
+  - K3 surfaces
+  - Picard–Fuchs operators
+  - monodromy
+  - transcendental lattice
+  - Feynman integrals
+  - cosmological correlators
+  - ball arithmetic
+  - Lean 4

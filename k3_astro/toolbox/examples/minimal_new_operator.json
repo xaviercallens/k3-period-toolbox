@@ -1,0 +1,44 @@
+{
+ "spec_version": 1,
+ "name": "example_minimal",
+ "tier": "X",
+ "_note": "Template for a NEW operator (see README_EN.md, section 'Writing a spec for a new operator'). It re-enters the order-3 operator of targets/quartic_mirror.json (coefficients copied from that file) so that it runs in a few seconds; it is a template, not a new target. Fields left out on purpose: 'lean' (Lean prefix and namespace default from 'name'), 'regression' (no existing certificate to compare with), lattice.model (rank-3 modular model, needs a prediction), the monodromy precision settings (defaults apply). lattice.normal_form is null: first run in discovery mode, read the genus in TBX_EXAMPLE_MINIMAL_LATTICE.json, then optionally add a target to be verified. repo_transcription is null: nothing checks the coefficients against another copy, the spec itself is the transcription.",
+ "operator": {
+  "variable": "x",
+  "form": "theta",
+  "coefficients": [[0, -24], [0, -176], [0, -384], [1, -256]],
+  "display": "θ³ − 4x(4θ+3)(4θ+2)(4θ+1)",
+  "source_pin": {
+   "paper": "Klemm–Lerche–Mayr hep-th/9506112, operator table, model K_A = X4 (coefficients copied from targets/quartic_mirror.json)",
+   "paper_location": "targets/quartic_mirror.json: operator.coefficients",
+   "repo_transcription": null
+  },
+  "transforms": []
+ },
+ "analysis": {
+  "series_point": "0",
+  "integrality_N": 30,
+  "integrality_variants": [{"label": "template", "transforms": [], "normalise": "u0=1"}],
+  "sym2_root": true,
+  "quadratic_relation": null,
+  "pushdown": null
+ },
+ "monodromy": {
+  "base_point": "1/512",
+  "mum_point": "0",
+  "infinity_loop": true,
+  "negative_control": {
+   "add_by_coefficient": [{"coefficient": 1, "add": [0, -8]}, {"coefficient": 2, "add": [0, -48]}, {"coefficient": 3, "add": [0, -64]}],
+   "display": "(4θ+3) → (5θ+3)",
+   "expect": "recognition_fails"
+  }
+ },
+ "lattice": {
+  "sign_convention": "(2,1)",
+  "model": null,
+  "normal_form": null,
+  "overlattices": false,
+  "subgroup_index": null
+ },
+ "prediction_fixed_before_run": null
+}

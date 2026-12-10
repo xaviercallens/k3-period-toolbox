@@ -1,0 +1,1062 @@
+{
+ "certificate": "K3_ASTRO_ORBIT_LATTICE_MODEL",
+ "checker": "k3_astro/check_k3_astro_orbit_lattice_model.py",
+ "levels": {
+  "10": {
+   "atkin_lehner_matrices": {
+    "10": [
+     [
+      -60,
+      -359
+     ],
+     [
+      -10,
+      -60
+     ]
+    ],
+    "2": [
+     [
+      -12,
+      -7
+     ],
+     [
+      -10,
+      -6
+     ]
+    ],
+    "5": [
+     [
+      -25,
+      -31
+     ],
+     [
+      -20,
+      -25
+     ]
+    ]
+   },
+   "groups": [
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -73,
+        -3,
+        7
+       ],
+       [
+        34,
+        1,
+        -2
+       ]
+      ],
+      "d": 8
+     },
+     "atkin_lehner_added": [],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       10,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     "content": 10,
+     "det_primitive": -8,
+     "gram_of_restricted_form": [
+      [
+       20,
+       -10,
+       40
+      ],
+      [
+       -10,
+       0,
+       0
+      ],
+      [
+       40,
+       0,
+       80
+      ]
+     ],
+     "index_in_T": 20,
+     "primitive_gram": [
+      [
+       2,
+       -1,
+       4
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       4,
+       0,
+       8
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -24,
+        -3,
+        7
+       ],
+       [
+        14,
+        1,
+        -2
+       ]
+      ],
+      "d": 4
+     },
+     "atkin_lehner_added": [
+      2
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       5,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "content": 5,
+     "det_primitive": -4,
+     "gram_of_restricted_form": [
+      [
+       0,
+       -5,
+       0
+      ],
+      [
+       -5,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ]
+     ],
+     "index_in_T": 5,
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       4
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -397,
+        -3,
+        7
+       ],
+       [
+        178,
+        1,
+        -2
+       ]
+      ],
+      "d": 40
+     },
+     "atkin_lehner_added": [
+      5
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     "content": 2,
+     "det_primitive": -40,
+     "gram_of_restricted_form": [
+      [
+       20,
+       -2,
+       40
+      ],
+      [
+       -2,
+       0,
+       0
+      ],
+      [
+       40,
+       0,
+       80
+      ]
+     ],
+     "index_in_T": 4,
+     "primitive_gram": [
+      [
+       10,
+       -1,
+       20
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       20,
+       0,
+       40
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -152,
+        -3,
+        7
+       ],
+       [
+        78,
+        1,
+        -2
+       ]
+      ],
+      "d": 20
+     },
+     "atkin_lehner_added": [
+      10
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "content": 1,
+     "det_primitive": -20,
+     "gram_of_restricted_form": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ]
+     ],
+     "index_in_T": 1,
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -152,
+        -3,
+        7
+       ],
+       [
+        78,
+        1,
+        -2
+       ]
+      ],
+      "d": 20
+     },
+     "atkin_lehner_added": [
+      2,
+      5,
+      10
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "content": 1,
+     "det_primitive": -20,
+     "gram_of_restricted_form": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ]
+     ],
+     "index_in_T": 1,
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       20
+      ]
+     ],
+     "primitive_gram_even": true
+    }
+   ],
+   "index_of_Gamma0_in_SL2Z": 18,
+   "number_of_Schreier_generators": 10
+  },
+  "6": {
+   "atkin_lehner_matrices": {
+    "2": [
+     [
+      -10,
+      -13
+     ],
+     [
+      -6,
+      -8
+     ]
+    ],
+    "3": [
+     [
+      -15,
+      -37
+     ],
+     [
+      -6,
+      -15
+     ]
+    ],
+    "6": [
+     [
+      -36,
+      -43
+     ],
+     [
+      -30,
+      -36
+     ]
+    ]
+   },
+   "groups": [
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -73,
+        -3,
+        7
+       ],
+       [
+        34,
+        1,
+        -2
+       ]
+      ],
+      "d": 8
+     },
+     "atkin_lehner_added": [],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       6,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     "content": 6,
+     "det_primitive": -8,
+     "gram_of_restricted_form": [
+      [
+       12,
+       -6,
+       24
+      ],
+      [
+       -6,
+       0,
+       0
+      ],
+      [
+       24,
+       0,
+       48
+      ]
+     ],
+     "index_in_T": 12,
+     "primitive_gram": [
+      [
+       2,
+       -1,
+       4
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       4,
+       0,
+       8
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -24,
+        -3,
+        7
+       ],
+       [
+        14,
+        1,
+        -2
+       ]
+      ],
+      "d": 4
+     },
+     "atkin_lehner_added": [
+      2
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       3,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "content": 3,
+     "det_primitive": -4,
+     "gram_of_restricted_form": [
+      [
+       0,
+       -3,
+       0
+      ],
+      [
+       -3,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       12
+      ]
+     ],
+     "index_in_T": 3,
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       4
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -235,
+        -3,
+        7
+       ],
+       [
+        106,
+        1,
+        -2
+       ]
+      ],
+      "d": 24
+     },
+     "atkin_lehner_added": [
+      3
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     "content": 2,
+     "det_primitive": -24,
+     "gram_of_restricted_form": [
+      [
+       12,
+       -2,
+       24
+      ],
+      [
+       -2,
+       0,
+       0
+      ],
+      [
+       24,
+       0,
+       48
+      ]
+     ],
+     "index_in_T": 4,
+     "primitive_gram": [
+      [
+       6,
+       -1,
+       12
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       12,
+       0,
+       24
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -88,
+        -3,
+        7
+       ],
+       [
+        46,
+        1,
+        -2
+       ]
+      ],
+      "d": 12
+     },
+     "atkin_lehner_added": [
+      6
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "content": 1,
+     "det_primitive": -12,
+     "gram_of_restricted_form": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       12
+      ]
+     ],
+     "index_in_T": 1,
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       12
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -88,
+        -3,
+        7
+       ],
+       [
+        46,
+        1,
+        -2
+       ]
+      ],
+      "d": 12
+     },
+     "atkin_lehner_added": [
+      2,
+      3,
+      6
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "content": 1,
+     "det_primitive": -12,
+     "gram_of_restricted_form": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       12
+      ]
+     ],
+     "index_in_T": 1,
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       12
+      ]
+     ],
+     "primitive_gram_even": true
+    }
+   ],
+   "index_of_Gamma0_in_SL2Z": 12,
+   "number_of_Schreier_generators": 7
+  },
+  "7": {
+   "atkin_lehner_matrices": {
+    "7": [
+     [
+      -42,
+      -251
+     ],
+     [
+      -7,
+      -42
+     ]
+    ]
+   },
+   "groups": [
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -8,
+        -3,
+        7
+       ],
+       [
+        6,
+        1,
+        -2
+       ]
+      ],
+      "d": 2
+     },
+     "atkin_lehner_added": [],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       7,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "content": 7,
+     "det_primitive": -2,
+     "gram_of_restricted_form": [
+      [
+       0,
+       -7,
+       0
+      ],
+      [
+       -7,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       14
+      ]
+     ],
+     "index_in_T": 7,
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     "primitive_gram_even": true
+    },
+    {
+     "U_splitting_of_primitive": {
+      "base_change_columns_f_e_w": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        -104,
+        -3,
+        7
+       ],
+       [
+        54,
+        1,
+        -2
+       ]
+      ],
+      "d": 14
+     },
+     "atkin_lehner_added": [
+      7
+     ],
+     "basis_in_T_coordinates_x_y_z": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "content": 1,
+     "det_primitive": -14,
+     "gram_of_restricted_form": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       14
+      ]
+     ],
+     "index_in_T": 1,
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       14
+      ]
+     ],
+     "primitive_gram_even": true
+    }
+   ],
+   "index_of_Gamma0_in_SL2Z": 8,
+   "number_of_Schreier_generators": 6
+  }
+ },
+ "model": "T_n = { n x X^2 + 2n z XY + y Y^2 }, norm 2n z^2 - 2xy  (= U + <2n>); cusp vector f = Y^2",
+ "reading": "Inside Duhr's T = U + <12>, the orbit of the cusp vector under Gamma_0(6)+3 spans a sublattice of index 4 whose form is twice U + <24>. The operator-side U + <24> is that sublattice with its form made primitive. It is not the transcendental lattice. The identification 'orbit lattice = T' needs the full Gamma_0(n)^+ (index 1 in the three full-group rows).",
+ "tier": "exact integer computation in a model; producer = verifier",
+ "verdict": "ALL_EXPECTATIONS_MET"
+}

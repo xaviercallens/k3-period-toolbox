@@ -1,0 +1,222 @@
+{
+ "_note": "pfop.py self-test fixtures (DESIGN.md §2). Generated from the pinned repo lines, not typed.",
+ "apery": {
+  "spec_version": 1,
+  "name": "apery",
+  "tier": "X",
+  "_fixture_note": "Fixture of pfop.py (self-test only; used when targets/apery.json is absent). Coefficients obtained by expanding the pinned repo line apery_monodromy.sage:31 with a17 = 17 (pfop's Ore-algebra evaluator, then theta-form); check_transcription re-checks them by equality. No number typed from memory.",
+  "operator": {
+   "variable": "z",
+   "form": "theta",
+   "coefficients": [
+    [
+     0,
+     -5,
+     1
+    ],
+    [
+     0,
+     -27,
+     3
+    ],
+    [
+     0,
+     -51,
+     3
+    ],
+    [
+     1,
+     -34,
+     1
+    ]
+   ],
+   "display": "θ³ − z(2θ+1)(17θ²+17θ+5) + z²(θ+1)³",
+   "source_pin": {
+    "paper": "KNSP arXiv:2401.07899 eq. (14) = Vanhove arXiv:2612.06116 eq. (68)",
+    "paper_location": "see k3_astro/independent/apery_monodromy.sage header",
+    "repo_transcription": {
+     "file": "k3_astro/independent/apery_monodromy.sage",
+     "line": 31,
+     "args": {
+      "a17": 17
+     }
+    }
+   },
+   "transforms": []
+  },
+  "analysis": {
+   "series_point": "0",
+   "integrality_N": 60,
+   "integrality_variants": [
+    {
+     "label": "template",
+     "transforms": [],
+     "normalise": "u0=1"
+    }
+   ],
+   "sym2_root": true,
+   "quadratic_relation": null,
+   "pushdown": null
+  },
+  "monodromy": {
+   "negative_control": {
+    "args": {
+     "a17": 18
+    },
+    "expect": "recognition_fails"
+   }
+  }
+ },
+ "cosmo_box_sigma": {
+  "spec_version": 1,
+  "name": "cosmo_box_sigma",
+  "tier": "X",
+  "_fixture_note": "Fixture of pfop.py (self-test only; used when targets/cosmo_box_sigma.json is absent). Coefficients obtained by expanding the pinned lines check_k3_astro_cosmo_box.py:33-38 (q0..q5) with sympy; check_transcription re-checks them by equality. No number typed from memory.",
+  "operator": {
+   "variable": "S",
+   "form": "d",
+   "coefficients": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -45810,
+     0,
+     76140,
+     0,
+     -40230,
+     0,
+     16380
+    ],
+    [
+     0,
+     0,
+     23688,
+     0,
+     97056,
+     0,
+     -348822,
+     0,
+     406260,
+     0,
+     -223002,
+     0,
+     73476
+    ],
+    [
+     0,
+     0,
+     0,
+     -23688,
+     0,
+     347289,
+     0,
+     -567333,
+     0,
+     506385,
+     0,
+     -251223,
+     0,
+     65754
+    ],
+    [
+     1692,
+     0,
+     -3964,
+     0,
+     -70908,
+     0,
+     274863,
+     0,
+     -318461,
+     0,
+     232539,
+     0,
+     -93867,
+     0,
+     19578
+    ],
+    [
+     0,
+     -1692,
+     0,
+     3964,
+     0,
+     -35411,
+     0,
+     71469,
+     0,
+     -68833,
+     0,
+     41291,
+     0,
+     -12972,
+     0,
+     2184
+    ],
+    [
+     0,
+     0,
+     564,
+     0,
+     -116,
+     0,
+     -2977,
+     0,
+     5470,
+     0,
+     -4774,
+     0,
+     2320,
+     0,
+     -565,
+     0,
+     78
+    ]
+   ],
+   "display": "Σ q_j(Σ) d^j/dΣ^j (McCune–Schwartz L5)",
+   "source_pin": {
+    "paper": "arXiv:2610.38725 appendix B eq. (eq:L5)",
+    "paper_location": "appB_box.tex l. 172-183",
+    "repo_transcription": {
+     "file": "k3_astro/check_k3_astro_cosmo_box.py",
+     "lines": [
+      33,
+      38
+     ],
+     "args": {}
+    }
+   },
+   "transforms": []
+  },
+  "analysis": {
+   "series_point": "1",
+   "integrality_N": 20,
+   "integrality_variants": [],
+   "sym2_root": false,
+   "quadratic_relation": {
+    "point": "1/2",
+    "order": 40
+   },
+   "pushdown": {
+    "k": 2
+   }
+  },
+  "monodromy": {
+   "negative_control": {
+    "coefficient": 0,
+    "add": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "expect": "no_quadratic_relation"
+   }
+  }
+ }
+}

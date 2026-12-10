@@ -1,0 +1,10 @@
+# Pure-Python dependencies of k3_astro/toolbox (common.py, pfop.py, lattice.py, leangen.py, run_target.py).
+# These are the versions used in the cold-start test of 2026-12-10 (fresh virtualenv, Python 3.10.12).
+# Other versions were not tested.
+sympy==1.14.0
+mpmath==1.3.0
+#
+# Not installable from this file (see README_EN.md, "Requirements"):
+#   - SageMath on PATH as `sage` (tested: 9.5), for monodromy.sage and the genus computations;
+#   - ore_algebra inside Sage's Python (tested: https://github.com/mkauers/ore_algebra at commit 47e05a4);
+#   - optional: Lean 4 and a built Lake project with Mathlib, only for the scratch `decide` proofs (LEAN_PROJECT_ROOT).

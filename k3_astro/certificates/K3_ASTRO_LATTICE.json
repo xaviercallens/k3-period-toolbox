@@ -1,0 +1,523 @@
+{
+  "algebraic_loci_generalisation": [
+    {
+      "new": "mp.mpf(sp.N(x, 80))",
+      "object": "stage2_monodromy",
+      "old": "mp.mpf(x.p) / mp.mpf(x.q)"
+    },
+    {
+      "new": "loci = sorted([sp.nsimplify(r) for r in sp.solve(sp.Eq(Q2p, 0), z)], key=lambda r: float(sp.N(r, 30)))",
+      "object": "stage2_monodromy",
+      "old": "loci = sorted([sp.Rational(r) for r in sp.solve(sp.Eq(Q2p, 0), z)])"
+    },
+    {
+      "new": "mp.mpf(sp.N(x, 80))",
+      "object": "Continuator",
+      "old": "mp.mpf(x.p) / mp.mpf(x.q)"
+    },
+    {
+      "loop_new": "    if all(r == 0 or r.is_Rational for r in pts):\n        for r in pts:\n            if r == 0:\n                continue\n            rq = Fr(int(sp.Rational(r).p), int(sp.Rational(r).q))\n            fac = sadd([Fr(1)], [-x / rq for x in zq])[:n]\n            e = exps[r]\n            chk(e < 0, f\"{family}: unexpected positive exponent {e}\")\n            for _ in range(-e):\n                den = smul(den, fac, n)\n    else:\n        nz = [r for r in pts if r != 0]\n        chk(len(set(exps[r] for r in nz)) == 1, f'{family}: irrational loci with unequal exponents')\n        e = exps[nz[0]]\n        chk(e < 0, f'{family}: unexpected positive exponent {e}')\n        Pc = sp.Poly(sp.expand(sp.prod([(1 - z / r) for r in nz])), z)\n        cs = [sp.nsimplify(c) for c in reversed(Pc.all_coeffs())]\n        chk(all(c.is_Rational for c in cs), f'{family}: product of locus factors not rational')\n        poly = [Fr(int(c.p), int(c.q)) for c in cs] + [Fr(0)] * n\n        fac = scompose(poly[:n], zq, n)\n        for _ in range(-e):\n            den = smul(den, fac, n)\n",
+      "loop_old": "    for r in pts:\n        if r == 0:\n            continue\n        rq = Fr(int(sp.Rational(r).p), int(sp.Rational(r).q))\n        fac = sadd([Fr(1)], [-x / rq for x in zq])[:n]\n        e = exps[r]\n        chk(e < 0, f\"{family}: unexpected positive exponent {e}\")\n        for _ in range(-e):\n            den = smul(den, fac, n)\n",
+      "object": "stage1_yukawa",
+      "sort": [
+        "pts = [sp.Integer(0)] + sorted(roots, key=lambda r: sp.Rational(r))",
+        "pts = [sp.Integer(0)] + sorted(roots, key=lambda r: float(sp.N(r, 30)))"
+      ]
+    }
+  ],
+  "certificate": "K3_ASTRO_LATTICE",
+  "checker": "k3_astro/check_k3_astro_lattice.py",
+  "comparison_duhr_5_7": {
+    "agree": false,
+    "computed_2n": 24,
+    "duhr_prints": "T = H + <12> (eq. (5.7), printed p. 32)",
+    "note": "recorded, not a gate; BKV family = Duhr's equal-mass family is a Tier C link"
+  },
+  "families": {
+    "k3astro_banana_domb": {
+      "mu": 1,
+      "pipeline_params": [
+        10,
+        4,
+        64,
+        0
+      ],
+      "source": "BKV (2.2.2) after t = 1/z, y = z F",
+      "template_params": [
+        10,
+        4,
+        64,
+        0
+      ]
+    },
+    "k3astro_no1_4PM": {
+      "mu": 2,
+      "pipeline_params": [
+        4,
+        2,
+        16,
+        0
+      ],
+      "source": "KNSP (8) after y = z^(1/2) F, z = 2w; then w -> 2w'",
+      "template_params": [
+        2,
+        1,
+        4,
+        0
+      ]
+    },
+    "k3astro_no2_apery": {
+      "mu": 4,
+      "pipeline_params": [
+        68,
+        20,
+        16,
+        0
+      ],
+      "source": "Apéry, KNSP (14) / Vanhove (68); then z -> 4z'",
+      "template_params": [
+        17,
+        5,
+        1,
+        0
+      ]
+    }
+  },
+  "pipeline": {
+    "file": "K3-DarkMatter checkers/check_U1_lattice.py (unmodified)",
+    "sha256": "d75bbb7719f37d85ef19df3f99fd635992ae8dc20ebb6c66044518e08de3583f"
+  },
+  "results": {
+    "cooper_s10": {
+      "loop_routes": {
+        "-1/4": "original",
+        "1/16": "original"
+      },
+      "stage3": {
+        "derived_2n": 20,
+        "det": -20,
+        "disc_group_elementary_divisors": [
+          20
+        ],
+        "gram_primitive_even": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ],
+        "loci": [
+          "-1/4",
+          "1/16"
+        ],
+        "proper_even_invariant_overlattices": 0,
+        "signature": [
+          2,
+          1
+        ],
+        "u_splitting": {
+          "basis_change_det": 1,
+          "basis_change_matrix": [
+            [
+              1,
+              -360,
+              120
+            ],
+            [
+              0,
+              -6,
+              1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "d": 20,
+          "gram_after": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              20
+            ]
+          ]
+        }
+      },
+      "status": "COMPLETED",
+      "sym2_generators_flag_coordinates": {
+        "N0_cusp_as_in_U1_stage3": [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "loci": {
+          "-1/4": [
+            [
+              "-5",
+              "-3",
+              "-9/5"
+            ],
+            [
+              "20",
+              "11",
+              "6"
+            ],
+            [
+              "-20",
+              "-10",
+              "-5"
+            ]
+          ],
+          "1/16": [
+            [
+              "0",
+              "0",
+              "-1/10"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "-10",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    "cooper_s7": {
+      "loop_routes": {
+        "-1": "original",
+        "1/27": "original"
+      },
+      "stage3": {
+        "derived_2n": 14,
+        "det": -14,
+        "disc_group_elementary_divisors": [
+          14
+        ],
+        "gram_primitive_even": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            14,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ],
+        "loci": [
+          "-1",
+          "1/27"
+        ],
+        "proper_even_invariant_overlattices": 0,
+        "signature": [
+          2,
+          1
+        ],
+        "u_splitting": {
+          "basis_change_det": 1,
+          "basis_change_matrix": [
+            [
+              1,
+              -252,
+              84
+            ],
+            [
+              0,
+              -6,
+              1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "d": 14,
+          "gram_after": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        }
+      },
+      "status": "COMPLETED",
+      "sym2_generators_flag_coordinates": {
+        "N0_cusp_as_in_U1_stage3": [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "loci": {
+          "-1": [
+            [
+              "-7",
+              "-4",
+              "-16/7"
+            ],
+            [
+              "28",
+              "15",
+              "8"
+            ],
+            [
+              "-28",
+              "-14",
+              "-7"
+            ]
+          ],
+          "1/27": [
+            [
+              "0",
+              "0",
+              "-1/7"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "-7",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    },
+    "k3astro_banana_domb": {
+      "loop_routes": {
+        "1/16": "original",
+        "1/4": "upper half-plane (replacement)"
+      },
+      "stage3": {
+        "derived_2n": 24,
+        "det": -24,
+        "disc_group_elementary_divisors": [
+          24
+        ],
+        "gram_primitive_even": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            24,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ]
+        ],
+        "loci": [
+          "1/16",
+          "1/4"
+        ],
+        "proper_even_invariant_overlattices": 1,
+        "signature": [
+          2,
+          1
+        ],
+        "u_splitting": {
+          "basis_change_det": 1,
+          "basis_change_matrix": [
+            [
+              1,
+              -432,
+              144
+            ],
+            [
+              0,
+              -6,
+              1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "d": 24,
+          "gram_after": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              24
+            ]
+          ]
+        }
+      },
+      "status": "COMPLETED",
+      "sym2_generators_flag_coordinates": {
+        "N0_cusp_as_in_U1_stage3": [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "loci": {
+          "1/16": [
+            [
+              "0",
+              "0",
+              "-1/12"
+            ],
+            [
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "-12",
+              "0",
+              "0"
+            ]
+          ],
+          "1/4": [
+            [
+              "-3",
+              "-1",
+              "-1/3"
+            ],
+            [
+              "24",
+              "7",
+              "2"
+            ],
+            [
+              "-48",
+              "-12",
+              "-3"
+            ]
+          ]
+        }
+      }
+    },
+    "k3astro_no1_4PM": {
+      "log_tail": [
+        "=== U1 pipeline: k3astro_no1_4PM ===",
+        "  [ops] L2/L3 derived from refs recurrences; L3 cross-checked against the Lean-provenance table in scripts/compute_L3_monodromy.py",
+        "  [stage1] k3astro_no1_4PM: mirror maps L2==L3 agree exactly to q^35",
+        "  [stage1] Yukawa exponents (derived): [('0', -2), ('1/4', -2)]",
+        "  [stage1] Y_tt(q) constant to q^31: True; constant = 1 (in the C=1 normalization)",
+        "  [stage1] FINDING: the constancy is the checkable content; the VALUE is a normalization convention here and is fixed only by the stage-3 integral lattice (see brief)."
+      ],
+      "reason": "k3astro_no1_4PM: expected 2 finite loci, got [1/4]",
+      "status": "PIPELINE_REFUSED"
+    },
+    "k3astro_no2_apery": {
+      "log_tail": [
+        "  [stage2] finite singular loci (roots of Q2, computed): [17/4 - 3*sqrt(2), 3*sqrt(2) + 17/4]",
+        "  [stage2] cusp-loop machinery control: |M0_num - [[1,1],[0,1]]| = 3.62e-61  (tail 4.68e-84)",
+        "  [stage2] M(17/4 - 3*sqrt(2)): det = -1, M^2 = I to 2.34e-61",
+        "           [(-0.54044463946673068 + 3.0893339051886015e-63j)  (3.5847665412100812e-62 + 0.28900696308583748j)]",
+        "           [ (-8.9928671100124631e-63 - 2.4494897427831781j)   (0.54044463946673068 + 8.794194243957309e-62j)]",
+        "  [stage2] M(3*sqrt(2) + 17/4): det = -1, M^2 = I to 5.31e-59",
+        "           [  (-2.7022231973336534 + 4.8989794855663562j)  (-2.1617785578669227 + 1.4450348154291874j)]",
+        "           [(1.7224788939039617e-60 - 12.24744871391589j)   (2.7022231973336534 - 4.8989794855663562j)]"
+      ],
+      "reason": "k3astro_no2_apery: Sym2 M(17/4 - 3*sqrt(2))[00] = (0.292080408328324510939613487089 - 3.33922789716400175767213812082e-63j) not rational within tolerance (best 1206/4129, err 1.45e-9)",
+      "status": "PIPELINE_REFUSED"
+    }
+  },
+  "stage3_generalisation": {
+    "replaced_text_of_pinned_stage3": "    rinf = sp.solve(sp.Eq(ind_inf, 0), rho)\n    chk(len(rinf) == 2, f\"{family}: infinity indicial equation not order 2: {rinf}\")\n    r1, r2 = sorted(sp.Rational(x) for x in rinf)\n    e_list = [2 * r1, r1 + r2, 2 * r2]\n    exp_re = sp.simplify(sum(sp.cos(2 * sp.pi * e) for e in e_list))\n    exp_im = sp.simplify(sum(sp.sin(2 * sp.pi * e) for e in e_list))\n    chk(exp_im == 0 and exp_re.is_integer,\n        f\"{family}: expected infinity trace {exp_re}+{exp_im}i not an integer\")\n    exp_trace = sp.Integer(exp_re)\n    m_ord = int(sp.lcm([sp.Rational(e).q for e in e_list]))\n    import itertools\n    infty_orders = []\n    for perm in itertools.permutations(range(3)):\n        P = gens[perm[0]] * gens[perm[1]] * gens[perm[2]]\n        if P.trace() == exp_trace and P**m_ord == sp.eye(3):\n            infty_orders.append(perm)\n    chk(infty_orders, f\"{family}: no ordering of the three loops matches the \"\n        f\"infinity monodromy (expected trace {exp_trace}, order dividing {m_ord})\")\n    if verbose:\n        print(f\"  [stage3] exact: elliptic Sym^2 involutions OK; infinity product \"\n              f\"(exponents {r1},{r2} -> trace {exp_trace}, order | {m_ord}) for \"\n              f\"orderings {infty_orders}\")\n\n",
+    "replacement": "    rinf_m = sp.roots(sp.Poly(ind_inf, rho))\n    rinf = sorted(sp.Rational(r) for r, m in rinf_m.items() for _ in range(m))\n    chk(len(rinf) == 2, f\"{family}: infinity indicial equation not order 2: {rinf}\")\n    r1, r2 = rinf\n    e_list = [2 * r1, r1 + r2, 2 * r2]\n    exp_re = sp.simplify(sum(sp.cos(2 * sp.pi * e) for e in e_list))\n    exp_im = sp.simplify(sum(sp.sin(2 * sp.pi * e) for e in e_list))\n    chk(exp_im == 0 and exp_re.is_integer,\n        f\"{family}: expected infinity trace {exp_re}+{exp_im}i not an integer\")\n    exp_trace = sp.Integer(exp_re)\n    import itertools\n    infty_orders = []\n    if r1 != r2:\n        m_ord = int(sp.lcm([sp.Rational(e).q for e in e_list]))\n        for perm in itertools.permutations(range(3)):\n            P = gens[perm[0]] * gens[perm[1]] * gens[perm[2]]\n            if P.trace() == exp_trace and P**m_ord == sp.eye(3):\n                infty_orders.append(perm)\n        kind = f\"finite order | {m_ord}\"\n    else:\n        lam = sp.cos(2 * sp.pi * 2 * r1)\n        chk(lam in (1, -1), f\"{family}: double infinity exponent {r1} gives non-real scalar\")\n        lam = sp.Integer(lam)\n        for perm in itertools.permutations(range(3)):\n            P = gens[perm[0]] * gens[perm[1]] * gens[perm[2]]\n            Nn = P - lam * sp.eye(3)\n            if P.trace() == exp_trace and Nn**3 == sp.zeros(3) and Nn**2 != sp.zeros(3):\n                infty_orders.append(perm)\n        kind = f\"maximally unipotent times {lam}\"\n    chk(infty_orders, f\"{family}: no ordering of the three loops matches the \"\n        f\"infinity monodromy (expected trace {exp_trace}, {kind})\")\n    if verbose:\n        print(f\"  [stage3] exact: elliptic Sym^2 involutions OK; infinity product \"\n              f\"(exponents {r1},{r2} -> trace {exp_trace}, {kind}) for orderings {infty_orders}\")\n\n"
+  },
+  "tier": "joint monodromy-invariant lattice: computed; its identification with T: Tier B framework (Dolgachev sec. 7, Doran Thm 5.13), not re-proved; stage 2 numerical recognition + exact checks; producer = verifier",
+  "verdict": "CONTROLS_MET"
+}

@@ -1,0 +1,113 @@
+{
+ "R_orbit_basis": {
+  "0": [
+   [
+    "1",
+    "0",
+    "-4"
+   ],
+   [
+    "0",
+    "0",
+    "-1"
+   ],
+   [
+    "0",
+    "1",
+    "2"
+   ]
+  ],
+  "x1": [
+   [
+    "0",
+    "1",
+    "3"
+   ],
+   [
+    "1",
+    "0",
+    "-3"
+   ],
+   [
+    "0",
+    "0",
+    "1"
+   ]
+  ]
+ },
+ "certificate": "K3_ASTRO_QUARTIC_MONODROMY",
+ "invariant_form_orbit_basis": [
+  [
+   "0",
+   "1",
+   "1"
+  ],
+  [
+   "1",
+   "0",
+   "-2"
+  ],
+  [
+   "1",
+   "-2",
+   "0"
+  ]
+ ],
+ "loops": {
+  "0": [
+   "1/512",
+   "1/512*i",
+   "-1/512",
+   "-1/512*i",
+   "1/512"
+  ],
+  "x1": [
+   "1/512",
+   "-1/512*i + 1/256",
+   "3/512",
+   "1/512*i + 1/256",
+   "1/512"
+  ]
+ },
+ "negative_control_failing_entries": "5",
+ "operator": "\u03b8\u00b3 \u2212 4x(4\u03b8+3)(4\u03b8+2)(4\u03b8+1) (Klemm\u2013Lerche\u2013Mayr hep-th/9506112, model K_A = X4)",
+ "orbit_lattice_basis": [
+  [
+   "1",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "1",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "1"
+  ]
+ ],
+ "orbit_lattice_det": "-4",
+ "orbit_lattice_primitive_gram": [
+  [
+   "0",
+   "1",
+   "1"
+  ],
+  [
+   "1",
+   "0",
+   "-2"
+  ],
+  [
+   "1",
+   "-2",
+   "0"
+  ]
+ ],
+ "prediction_fixed_before_run": "group \u03930(2)+ (KLM; Smith), T = U+<4> (Smith) => orbit lattice index 1 (commit e11cc64)",
+ "script": "k3_astro/independent/quartic_monodromy.sage",
+ "verdict": "ALL_EXPECTATIONS_MET",
+ "worst_ball_radius": "3.77683435383300e-60"
+}

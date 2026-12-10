@@ -1,0 +1,376 @@
+{
+ "spec_version": 1,
+ "name": "banana_bkv",
+ "lean": {
+  "prefix": "PB",
+  "namespace": "K3Astro.Proposed.BananaBKVLattice"
+ },
+ "tier": "X",
+ "_spec_note": "Regression target R1 (DESIGN §7). Coefficients obtained by expanding the pinned repo line with sympy (const = t-4); the transcription check re-evaluates that line and asserts equality. No number typed from memory. Expected values are read from the cited certificates at run time, never copied here.",
+ "operator": {
+  "variable": "t",
+  "form": "d",
+  "coefficients": [
+   [
+    -4,
+    1
+   ],
+   [
+    64,
+    -68,
+    7
+   ],
+   [
+    0,
+    192,
+    -90,
+    6
+   ],
+   [
+    0,
+    0,
+    64,
+    -20,
+    1
+   ]
+  ],
+  "display": "t²(t−4)(t−16) D³ + 6t(t²−15t+32) D² + (7t²−68t+64) D + (t−4),  D = d/dt",
+  "source_pin": {
+   "paper": "Bloch–Kerr–Vanhove arXiv:1406.2664 eq. (2.2.2), p. 9",
+   "paper_location": "k3_astro/independent/banana_second_path.sage:12-13 (transcribed from the page image)",
+   "repo_transcription": {
+    "file": "k3_astro/independent/banana_second_path.sage",
+    "line": 35,
+    "args": {
+     "const": "t-4"
+    }
+   }
+  },
+  "transforms": []
+ },
+ "analysis": {
+  "series_point": "0",
+  "integrality_N": 60,
+  "integrality_variants": [
+   {
+    "label": "template",
+    "transforms": [
+     {
+      "kind": "invert"
+     },
+     {
+      "kind": "gauge",
+      "exponent": "1"
+     }
+    ],
+    "point": "0",
+    "normalise": "u0=1",
+    "template": "cooper_domb"
+   }
+  ],
+  "sym2_root": true,
+  "quadratic_relation": null,
+  "pushdown": null
+ },
+ "monodromy": {
+  "base_point": "1",
+  "eps_exp10": -70,
+  "working_prec_bits": 400,
+  "recognition": {
+   "max_radius_exp10": -40,
+   "max_denominator": 100000000
+  },
+  "mum_point": "0",
+  "orbit_basis_words": "auto",
+  "infinity_loop": true,
+  "negative_control": {
+   "args": {
+    "const": "t-5"
+   },
+   "display": "constant term t − 4 → t − 5",
+   "expect": "recognition_fails"
+  }
+ },
+ "lattice": {
+  "sign_convention": "(2,1)",
+  "model": {
+   "kind": "gamma0_plus",
+   "level": 6,
+   "atkin_lehner": [
+    3
+   ],
+   "reflection_types": [
+    3,
+    3
+   ],
+   "cusp_word": "4*16*0",
+   "search_box": 12,
+   "negative_models": [
+    {
+     "name": "level6_types[2, 2]",
+     "level": 6,
+     "reflection_types": [
+      2,
+      2
+     ]
+    }
+   ],
+   "cross_models": []
+  },
+  "normal_form": {
+   "target": [
+    [
+     "U"
+    ],
+    [
+     "<24>"
+    ]
+   ],
+   "negative_targets": []
+  },
+  "overlattices": true,
+  "subgroup_index": null
+ },
+ "prediction_fixed_before_run": null,
+ "regression": {
+  "expected": [
+   {
+    "toolbox": "MONODROMY.orbit_lattice.{mum}.det",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_SECOND_PATH.json",
+    "key": "orbit_lattice_det",
+    "compare": "eq",
+    "note": "primitive orbit-lattice det, convention (2,1)",
+    "sign_convention": "(2,1)"
+   },
+   {
+    "toolbox": "MONODROMY.orbit_lattice.{mum}.smith_nontrivial",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_SECOND_PATH.json",
+    "key": "orbit_lattice_smith_nontrivial",
+    "compare": "eq",
+    "note": "nontrivial Smith invariants of the primitive orbit lattice"
+   },
+   {
+    "toolbox": "MONODROMY.orbit_lattice.{mum}.primitive_gram",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_SECOND_PATH.json",
+    "key": "u_splitting.gram_after",
+    "compare": "genus",
+    "note": "genus of the primitive orbit lattice vs the U-split Gram of the second path, convention (2,1)",
+    "sign_convention": "(2,1)"
+   },
+   {
+    "toolbox": "MONODROMY.infinity_order.order",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_SECOND_PATH.json",
+    "key": "maximally_unipotent_products",
+    "compare": "nonempty",
+    "note": "a product of the finite loops is the (MUM) loop at t = inf; product-order conventions differ, compared as non-empty"
+   },
+   {
+    "toolbox": "MONODROMY.negative_control.failing_entries",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_SECOND_PATH.json",
+    "key": "negative_control.failing_entries",
+    "compare": "gt0",
+    "note": "negative control t-4 -> t-5: count depends on the basis, compared as > 0"
+   },
+   {
+    "toolbox": "LATTICE.model.per_cusp.inf.index_in_T",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path2_ore_algebra_order3.per_cusp.z=0 (t=oo).index_in_T",
+    "compare": "eq",
+    "note": "cusp z=0 (t=oo) (toolbox label inf), same intertwiner P, model T_6, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.per_cusp.inf.content",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path2_ore_algebra_order3.per_cusp.z=0 (t=oo).content",
+    "compare": "eq",
+    "note": "cusp z=0 (t=oo) (toolbox label inf), same intertwiner P, model T_6, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.per_cusp.inf.det_primitive",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path2_ore_algebra_order3.per_cusp.z=0 (t=oo).det_primitive",
+    "compare": "eq",
+    "note": "cusp z=0 (t=oo) (toolbox label inf), same intertwiner P, model T_6, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.per_cusp.inf.equals_model_orbit_of_Y2",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path2_ore_algebra_order3.per_cusp.z=0 (t=oo).equals_model_Gamma0_6_plus_3_orbit_of_Y2",
+    "compare": "string",
+    "note": "equality with the model orbit of Y² under Γ0(6)+3, cusp z=0 (t=oo), level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.per_cusp.0.index_in_T",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path2_ore_algebra_order3.per_cusp.z=oo (t=0).index_in_T",
+    "compare": "eq",
+    "note": "cusp z=oo (t=0) (toolbox label 0), same intertwiner P, model T_6, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.per_cusp.0.content",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path2_ore_algebra_order3.per_cusp.z=oo (t=0).content",
+    "compare": "eq",
+    "note": "cusp z=oo (t=0) (toolbox label 0), same intertwiner P, model T_6, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.per_cusp.0.det_primitive",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path2_ore_algebra_order3.per_cusp.z=oo (t=0).det_primitive",
+    "compare": "eq",
+    "note": "cusp z=oo (t=0) (toolbox label 0), same intertwiner P, model T_6, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.per_cusp.0.equals_model_orbit_of_Y2",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path2_ore_algebra_order3.per_cusp.z=oo (t=0).equals_model_Gamma0_6_plus_3_orbit_of_Y2",
+    "compare": "string",
+    "note": "equality with the model orbit of Y² under Γ0(6)+3, cusp z=oo (t=0), level 6",
+    "level": 6
+   },
+   {
+    "toolbox": null,
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "groups.computed",
+    "compare": "not_reproduced",
+    "reason": "prose string; the computed evidence is LATTICE.model.group_complete (compared with K3_ASTRO_BANANA_LINK.json group.equal_to_Gamma0_6_plus_3) plus the negative model (2,2) with 0 intertwiners, both in the toolbox certificate"
+   },
+   {
+    "toolbox": "LATTICE.model.index_in_T",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_LINK.json",
+    "key": "lattice.index_in_U_plus_12",
+    "compare": "eq",
+    "note": "index of the cusp orbit lattice in T_6 = U+<12>, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.content",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_LINK.json",
+    "key": "lattice.content",
+    "compare": "eq",
+    "note": "content of the restricted form, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.normal_form",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_LINK.json",
+    "key": "lattice.primitive_form",
+    "compare": "isometry_named",
+    "note": "review fix 2026-12-10 (was not_reproduced): explicit verified isometry of the primitive orbit lattice to the lattice named by the certificate"
+   },
+   {
+    "toolbox": "LATTICE.model.negative_models.level6_types[2, 2]",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_LINK.json",
+    "key": "verdict",
+    "compare": "negative_model_real",
+    "level": 6,
+    "note": "review fix 2026-12-10: 0 intertwiners with W2-type involutions, real control; asserted by check_k3_astro_banana_link.py:292 (certificate verdict)"
+   },
+   {
+    "toolbox": "LATTICE.model.group_complete",
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_LINK.json",
+    "key": "group.equal_to_Gamma0_6_plus_3",
+    "compare": "string",
+    "note": "every generator of Γ0(6)+3 has a word in the linked generators, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "OPERATOR.integrality.template.order_n.verdict",
+    "certificate": "k3_astro/certificates/K3_ASTRO_INTEGRALITY.json",
+    "key": "instances.K3_banana_U+<12>.order3.verdict",
+    "compare": "eq",
+    "note": "z = 1/t, gauge a = 1 (BKV eq. (2.2.2))"
+   },
+   {
+    "toolbox": "OPERATOR.integrality.template.order_n.first_terms",
+    "certificate": "k3_astro/certificates/K3_ASTRO_INTEGRALITY.json",
+    "key": "instances.K3_banana_U+<12>.order3.first_terms",
+    "compare": "eq",
+    "note": "z = 1/t, gauge a = 1 (BKV eq. (2.2.2))"
+   },
+   {
+    "toolbox": "OPERATOR.integrality.template.partner.verdict",
+    "certificate": "k3_astro/certificates/K3_ASTRO_INTEGRALITY.json",
+    "key": "instances.K3_banana_U+<12>.partner.verdict",
+    "compare": "eq",
+    "note": "z = 1/t, gauge a = 1 (BKV eq. (2.2.2))"
+   },
+   {
+    "toolbox": "OPERATOR.integrality.template.partner.first_terms",
+    "certificate": "k3_astro/certificates/K3_ASTRO_INTEGRALITY.json",
+    "key": "instances.K3_banana_U+<12>.partner.first_terms",
+    "compare": "eq",
+    "note": "z = 1/t, gauge a = 1 (BKV eq. (2.2.2))"
+   },
+   {
+    "toolbox": "OPERATOR.integrality.template.template_fit.params",
+    "certificate": "k3_astro/certificates/K3_ASTRO_LATTICE.json",
+    "key": "families.k3astro_banana_domb.template_params",
+    "compare": "eq",
+    "note": "exact fit of the Cooper template (check_k3_astro_symsquare.py:188 shape) to the transformed operator"
+   },
+   {
+    "toolbox": "LATTICE.model.model_orbit_of_Y2.index_in_T",
+    "certificate": "k3_astro/certificates/K3_ASTRO_ORBIT_LATTICE_MODEL.json",
+    "key": "levels.6.groups[atkin_lehner_added=[3]].index_in_T",
+    "compare": "eq",
+    "note": "model table Γ0(6)+3 recomputed by the toolbox (no operator input), level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.model_orbit_of_Y2.content",
+    "certificate": "k3_astro/certificates/K3_ASTRO_ORBIT_LATTICE_MODEL.json",
+    "key": "levels.6.groups[atkin_lehner_added=[3]].content",
+    "compare": "eq",
+    "note": "model table Γ0(6)+3 recomputed by the toolbox (no operator input), level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.model_orbit_of_Y2.U_splitting_d",
+    "certificate": "k3_astro/certificates/K3_ASTRO_ORBIT_LATTICE_MODEL.json",
+    "key": "levels.6.groups[atkin_lehner_added=[3]].U_splitting_of_primitive.d",
+    "compare": "eq",
+    "note": "model table Γ0(6)+3 recomputed by the toolbox (no operator input), level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.index_in_T",
+    "certificate": "k3_astro/certificates/K3_ASTRO_ORBIT_LATTICE_MODEL.json",
+    "key": "levels.6.groups[atkin_lehner_added=[3]].index_in_T",
+    "compare": "eq",
+    "note": "operator side (cusp t = inf) vs the model table Γ0(6)+3, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.content",
+    "certificate": "k3_astro/certificates/K3_ASTRO_ORBIT_LATTICE_MODEL.json",
+    "key": "levels.6.groups[atkin_lehner_added=[3]].content",
+    "compare": "eq",
+    "note": "operator side (cusp t = inf) vs the model table Γ0(6)+3, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": "LATTICE.model.primitive_splitting.d",
+    "certificate": "k3_astro/certificates/K3_ASTRO_ORBIT_LATTICE_MODEL.json",
+    "key": "levels.6.groups[atkin_lehner_added=[3]].U_splitting_of_primitive.d",
+    "compare": "eq",
+    "note": "operator side (cusp t = inf) vs the model table Γ0(6)+3, level 6",
+    "level": 6
+   },
+   {
+    "toolbox": null,
+    "certificate": "k3_astro/certificates/K3_ASTRO_BANANA_AUDIT.json",
+    "key": "paths.path1_U1_order2_sym2",
+    "compare": "not_reproduced",
+    "reason": "path 1 (the K3-DarkMatter U1 pipeline on the order-2 partner) is out of scope of the toolbox"
+   }
+  ]
+ }
+}

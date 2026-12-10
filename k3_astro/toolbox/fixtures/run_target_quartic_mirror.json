@@ -1,0 +1,92 @@
+{
+ "spec_version": 1,
+ "name": "quartic_mirror",
+ "lean": {"prefix": "PQ", "namespace": "K3Astro.Proposed.QuarticLattice"},
+ "tier": "confirmation",
+ "_fixture_note": "Fixture of run_target.py (self-test only). Coefficients obtained by expanding the pinned repo line with sympy (c3 = 4); the negative-control deltas by expanding (5θ+3) minus (4θ+3) with sympy. No number typed from memory.",
+ "operator": {
+  "variable": "x",
+  "form": "theta",
+  "coefficients": [[0, -24], [0, -176], [0, -384], [1, -256]],
+  "display": "θ³ − 4x(4θ+3)(4θ+2)(4θ+1)",
+  "source_pin": {
+   "paper": "Klemm–Lerche–Mayr hep-th/9506112, operator table, model K_A = X4",
+   "paper_location": "k3_astro/QUARTIC_MIRROR_AUDIT.md:5 (PDF text of the review cache, l. 182–186)",
+   "repo_transcription": {"file": "k3_astro/independent/quartic_monodromy.sage", "line": 31, "args": {"c3": 4}}
+  },
+  "transforms": []
+ },
+ "analysis": {
+  "series_point": "0",
+  "integrality_N": 60,
+  "integrality_variants": [{"label": "template", "transforms": [], "normalise": "u0=1"}],
+  "sym2_root": true,
+  "quadratic_relation": null,
+  "pushdown": null
+ },
+ "monodromy": {
+  "base_point": "1/512",
+  "eps_exp10": -70,
+  "working_prec_bits": 400,
+  "recognition": {"max_radius_exp10": -40, "max_denominator": 100000000},
+  "mum_point": "0",
+  "orbit_basis_words": "auto",
+  "infinity_loop": true,
+  "negative_control": {"add_by_coefficient": [{"coefficient": 1, "add": [0, -8]}, {"coefficient": 2, "add": [0, -48]}, {"coefficient": 3, "add": [0, -64]}],
+                       "display": "(4θ+3) → (5θ+3)", "expect": "recognition_fails"},
+  "skip_sage_reference": "k3_astro/certificates/K3_ASTRO_QUARTIC_MONODROMY.json",
+  "skip_sage_infinity_product": ["0", "x1"],
+  "_skip_sage_infinity_note": "self-test fixture: the infinity loop as the exact product R_x1 * R_0 of the loaded loops (toolbox order [0, 1/256] in monodromy.sage), so that lattice.py meets a non-MUM (finite-order) infinity loop"
+ },
+ "lattice": {
+  "sign_convention": "(2,1)",
+  "model": {
+   "kind": "gamma0_plus",
+   "level": 2,
+   "atkin_lehner": [2],
+   "reflection_types": [2],
+   "cusp_word": "0",
+   "search_box": 12,
+   "negative_models": [{"name": "level2_types[1]", "level": 2, "reflection_types": [1]},
+                       {"name": "level1_types[1]", "level": 1, "reflection_types": [1]}],
+   "cross_models": []
+  },
+  "normal_form": {"target": [["U"], ["<4>"]], "negative_targets": []},
+  "overlattices": false,
+  "subgroup_index": null
+ },
+ "prediction_fixed_before_run": {
+  "text": "group Γ0(2)+ (KLM; Smith), T = U+<4> (Smith) => orbit lattice index 1",
+  "commit": "e11cc64",
+  "source": "k3_astro/QUARTIC_MIRROR_AUDIT.md"
+ },
+ "regression": {
+  "expected": [
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.det", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_MONODROMY.json",
+    "key": "orbit_lattice_det", "compare": "eq", "sign_convention": "(2,1)", "note": "primitive orbit-lattice det, convention (2,1)"},
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.primitive_gram", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_MONODROMY.json",
+    "key": "orbit_lattice_primitive_gram", "compare": "genus", "sign_convention": "(2,1)", "note": "genus of the primitive orbit lattice, convention (2,1)"},
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.smith", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_MONODROMY.json",
+    "key": "orbit_lattice_primitive_gram", "compare": "smith_of", "note": "toolbox Smith invariants vs Smith of the certificate Gram"},
+   {"toolbox": "MONODROMY.negative_control.failing_entries", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_MONODROMY.json",
+    "key": "negative_control_failing_entries", "compare": "gt0", "note": "count depends on the basis: compared as > 0"},
+   {"toolbox": "LATTICE.model.index_in_T", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_LATTICE.json",
+    "key": "index_in_T", "compare": "eq", "level": 2, "note": "index in T_2 = U+<4>, level 2"},
+   {"toolbox": "LATTICE.model.content", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_LATTICE.json",
+    "key": "content", "compare": "eq", "level": 2, "note": "level 2"},
+   {"toolbox": "LATTICE.model.splitting.d", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_LATTICE.json",
+    "key": "splitting.d", "compare": "eq", "level": 2, "note": "U+<2N> splitting, level 2"},
+   {"toolbox": "LATTICE.model.link.sign_i.0", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_LATTICE.json",
+    "key": "link.sign", "compare": "eq", "level": 2, "note": "central sign of the reflection, level 2"},
+   {"toolbox": "LATTICE.model.group_words", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_LATTICE.json",
+    "key": "group_words", "compare": "keys", "level": 2, "note": "every generator of Γ0(2)+ has a word (key set complete)"},
+   {"toolbox": "LATTICE.model.negative_models.level2_types[1].intertwiners", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_LATTICE.json",
+    "key": "negative_controls.det1_elliptic_level2.intertwiners", "compare": "eq", "level": 2, "note": "= 0 expected, level 2"},
+   {"toolbox": "LATTICE.model.negative_models.level1_types[1].intertwiners", "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_LATTICE.json",
+    "key": "negative_controls.sl2_involutions_level1.intertwiners", "compare": "eq", "level": 1, "note": "= 0 expected, level 1 (negative model)"},
+   {"toolbox": null, "certificate": "k3_astro/certificates/K3_ASTRO_QUARTIC_LATTICE.json",
+    "key": "smith_klm_operator_link", "compare": "not_reproduced",
+    "reason": "the Smith λ-operator ↔ KLM series link is a separate exact series check of check_k3_astro_quartic_lattice.py, outside the toolbox pipeline"}
+  ]
+ }
+}

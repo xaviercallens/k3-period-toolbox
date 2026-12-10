@@ -1,0 +1,95 @@
+{
+ "certificate": "K3_ASTRO_APERY_LATTICE",
+ "checker": "k3_astro/check_k3_astro_apery_lattice.py",
+ "content": 1,
+ "group_words": {
+  "W6": "T a t a t a T",
+  "g0": "a b a t a",
+  "g1": "T",
+  "g2": "t",
+  "g4": "a T a",
+  "g6": "b a"
+ },
+ "index_in_T": "1",
+ "link": {
+  "P": [
+   [
+    "0",
+    "-1/10",
+    "-5/2"
+   ],
+   [
+    "1/10",
+    "0",
+    "-12/5"
+   ],
+   [
+    "0",
+    "0",
+    "1"
+   ]
+  ],
+  "admissible_pairs": 40,
+  "e1": [
+   [
+    0,
+    1
+   ],
+   [
+    -6,
+    0
+   ]
+  ],
+  "e2": [
+   [
+    -12,
+    5
+   ],
+   [
+    -30,
+    12
+   ]
+  ],
+  "s": 1
+ },
+ "orbit_lattice_in_T": [
+  [
+   "1",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "1",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "1"
+  ]
+ ],
+ "prediction_fixed_before_run": "T = U+<12> (Peters; Peters\u2013Stienstra), group \u03930(6)+6 (Chan\u2013Verrill) => orbit lattice index 1",
+ "reading": "prediction confirmed: the monodromy group is \u03930(6)+6 and the orbit lattice is T = U \u2295 \u27e812\u27e9 itself (Fricke group, index 1), in the binary-form model; T itself is Peters / Peters\u2013Stienstra (Tier L)",
+ "splitting": {
+  "base_change_columns_f_e_w": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    -384,
+    -1,
+    -8
+   ],
+   [
+    96,
+    0,
+    1
+   ]
+  ],
+  "d": 12
+ },
+ "verdict": "ALL_EXPECTATIONS_MET"
+}

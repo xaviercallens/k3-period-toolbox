@@ -1,0 +1,212 @@
+{
+ "R_orbit_basis": {
+  "0": [
+   [
+    "1",
+    "-15",
+    "-36"
+   ],
+   [
+    "0",
+    "5",
+    "16"
+   ],
+   [
+    "0",
+    "-1",
+    "-3"
+   ]
+  ],
+  "16": [
+   [
+    "0",
+    "1",
+    "1"
+   ],
+   [
+    "0",
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "-1",
+    "0"
+   ]
+  ],
+  "4": [
+   [
+    "0",
+    "1",
+    "7"
+   ],
+   [
+    "1",
+    "0",
+    "-7"
+   ],
+   [
+    "0",
+    "0",
+    "1"
+   ]
+  ]
+ },
+ "certificate": "K3_ASTRO_BANANA_SECOND_PATH",
+ "invariant_form_orbit_basis": [
+  [
+   "0",
+   "1",
+   "4"
+  ],
+  [
+   "1",
+   "0",
+   "-3"
+  ],
+  [
+   "4",
+   "-3",
+   "0"
+  ]
+ ],
+ "loops": {
+  "0": [
+   "1",
+   "i",
+   "-1",
+   "-i",
+   "1"
+  ],
+  "16": [
+   "1",
+   "3",
+   "i + 3",
+   "i + 15",
+   "15",
+   "-i + 16",
+   "17",
+   "i + 16",
+   "15",
+   "i + 15",
+   "i + 3",
+   "3",
+   "1"
+  ],
+  "4": [
+   "1",
+   "3",
+   "-i + 4",
+   "5",
+   "i + 4",
+   "3",
+   "1"
+  ]
+ },
+ "maximally_unipotent_products": [
+  [
+   "0",
+   "4",
+   "16"
+  ],
+  [
+   "4",
+   "16",
+   "0"
+  ],
+  [
+   "16",
+   "0",
+   "4"
+  ]
+ ],
+ "method": "ore_algebra numerical_transition_matrix (certified complex balls, eps 1e-70), base point t = 1, counterclockwise loops listed; orbit basis (f, M4 f, M16 f) with f fixed by M0; rational recognition inside the balls (radius < 1e-40, denominator <= 1e8); everything after recognition exact",
+ "negative_control": {
+  "failing_entries": "10",
+  "operator": "constant term t - 5"
+ },
+ "not_claimed": [
+  "the rationals are recognised inside certified balls; that they ARE the monodromy is the recognition step (ball radius < 1e-40, denominator bound 1e8), not a symbolic proof",
+  "the identification of the orbit lattice with a sublattice of T uses the model and Duhr's T (Tier L); see k3_astro/BANANA_LATTICE_AUDIT.md"
+ ],
+ "operator": "t^2 (t-4)(t-16) D^3 + 6 t (t^2-15t+32) D^2 + (7t^2-68t+64) D + (t-4)  (BKV 1406.2664 eq. (2.2.2))",
+ "orbit_lattice_basis_orbit_coordinates": [
+  [
+   "1",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "1",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "1"
+  ]
+ ],
+ "orbit_lattice_content_in_this_scaling": "1",
+ "orbit_lattice_det": "-24",
+ "orbit_lattice_primitive_gram": [
+  [
+   "0",
+   "1",
+   "4"
+  ],
+  [
+   "1",
+   "0",
+   "-3"
+  ],
+  [
+   "4",
+   "-3",
+   "0"
+  ]
+ ],
+ "orbit_lattice_smith_nontrivial": [
+  "24"
+ ],
+ "script": "k3_astro/independent/banana_second_path.sage",
+ "u_splitting": {
+  "P_columns_f_e_w": [
+   [
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "-99",
+    "-11",
+    "3"
+   ],
+   [
+    "69",
+    "4",
+    "-1"
+   ]
+  ],
+  "det_P": "-1",
+  "gram_after": [
+   [
+    "0",
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "0",
+    "0",
+    "24"
+   ]
+  ]
+ },
+ "verdict": "ALL_EXPECTATIONS_MET",
+ "worst_ball_radius": "7.13343822131254e-60"
+}

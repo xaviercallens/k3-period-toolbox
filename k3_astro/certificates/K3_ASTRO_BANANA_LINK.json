@@ -1,0 +1,92 @@
+{
+ "certificate": "K3_ASTRO_BANANA_LINK",
+ "checker": "k3_astro/check_k3_astro_banana_link.py",
+ "group": {
+  "equal_to_Gamma0_6_plus_3": true,
+  "letters": "T = tau+1, t = its inverse, a = e1, b = e2 (projective, left to right product)",
+  "not_found_within_bound": [],
+  "words": {
+   "W3": "T T T a T T",
+   "gamma0_gen_0": "a t b",
+   "gamma0_gen_1": "T",
+   "gamma0_gen_2": "t",
+   "gamma0_gen_4": "b a t",
+   "gamma0_gen_6": "T a T a"
+  }
+ },
+ "inputs": {
+  "generators_from": "k3_astro/certificates/K3_ASTRO_LATTICE.json",
+  "loci": [
+   "1/16",
+   "1/4"
+  ]
+ },
+ "lattice": {
+  "content": 2,
+  "equals_Gamma0_6_plus_3_orbit_lattice": true,
+  "index_in_U_plus_12": 4,
+  "orbit_basis_under_T_e1_e2": [
+   [
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    2
+   ]
+  ],
+  "primitive_form": "U + <24>"
+ },
+ "link": {
+  "P": [
+   [
+    "0",
+    "0",
+    "2"
+   ],
+   [
+    "12",
+    "6",
+    "3"
+   ],
+   [
+    "0",
+    "1",
+    "1"
+   ]
+  ],
+  "e1": [
+   [
+    -3,
+    -2
+   ],
+   [
+    6,
+    3
+   ]
+  ],
+  "e2": [
+   [
+    -3,
+    -1
+   ],
+   [
+    12,
+    3
+   ]
+  ],
+  "number_of_admissible_pairs_in_search_box": 48,
+  "s_in_T_power": 1,
+  "search_box": "W_3-type involutions [[3a, b], [6c, -3a]] with |a|, |c| <= 12"
+ },
+ "statement": "The computed Sym^2 monodromy of the banana operator is conjugate by the explicit matrix P to the action of <T, e1, e2> = Gamma_0(6)+3 on Duhr's lattice U + <12>; the orbit lattice of the cusp vector is the index-4 sublattice with form 2 (U + <24>). The operator-side 'U + <24>' and Duhr's 'U + <12>' therefore agree; 24 is not a transcendental-lattice discriminant.",
+ "tier": "exact rational linear algebra on recognised generators; producer = verifier",
+ "verdict": "ALL_EXPECTATIONS_MET"
+}

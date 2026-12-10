@@ -1,0 +1,273 @@
+{
+ "certificate": "K3_ASTRO_BANANA_AUDIT",
+ "checker": "k3_astro/check_k3_astro_banana_audit.py",
+ "groups": {
+  "BKV_Gamma_1(6)^{+3}": "same group in PSL2: (Z/6)^* = {+1, -1}, so Gamma_1(6) and Gamma_0(6) have the same image; BKV's statement is confirmed",
+  "Gamma_0(6)^+": "contains it with index 2 (adds W2); excluded as the monodromy group (W2 does not preserve the orbit lattice)",
+  "computed": "Gamma_0(6)+3 = <Gamma_0(6), W3> (projectively, both paths)"
+ },
+ "paths": {
+  "path1_U1_order2_sym2": {
+   "P": [
+    [
+     "0",
+     "0",
+     "-2/5"
+    ],
+    [
+     "-12/5",
+     "6",
+     "-15"
+    ],
+    [
+     "0",
+     "-1/5",
+     "1"
+    ]
+   ],
+   "cusp_generator": "N0",
+   "e1": [
+    [
+     -15,
+     38
+    ],
+    [
+     -6,
+     15
+    ]
+   ],
+   "e2": [
+    [
+     -33,
+     91
+    ],
+    [
+     -12,
+     33
+    ]
+   ],
+   "per_cusp": {
+    "other MUM point (maximally unipotent product N0*b*a)": {
+     "content": 2,
+     "det_primitive": -24,
+     "equals_model_Gamma0_6_plus_3_orbit_of_Y2": false,
+     "index_in_T": "4",
+     "lattice_in_T_xyz": [
+      [
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "2",
+       "1"
+      ],
+      [
+       "0",
+       "0",
+       "2"
+      ]
+     ],
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       6,
+       12
+      ],
+      [
+       0,
+       12,
+       24
+      ]
+     ]
+    },
+    "z=0 (t=oo)": {
+     "content": 2,
+     "det_primitive": -24,
+     "equals_model_Gamma0_6_plus_3_orbit_of_Y2": true,
+     "index_in_T": "4",
+     "lattice_in_T_xyz": [
+      [
+       "2",
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "2"
+      ]
+     ],
+     "primitive_gram": [
+      [
+       6,
+       -1,
+       12
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       12,
+       0,
+       24
+      ]
+     ]
+    }
+   },
+   "words": {
+    "W3": "a T T T T T",
+    "g0": "t t t a t b T T T",
+    "g1": "T",
+    "g2": "t",
+    "g4": "t t t b a T T",
+    "g6": "t t a T a T T T"
+   }
+  },
+  "path2_ore_algebra_order3": {
+   "P": [
+    [
+     "1/8",
+     "-3/8",
+     "-3/8"
+    ],
+    [
+     "3",
+     "-49/4",
+     "-16"
+    ],
+    [
+     "-1/4",
+     "7/8",
+     "1"
+    ]
+   ],
+   "cusp_generator": "(16*4*0)^-1",
+   "e1": [
+    [
+     -15,
+     38
+    ],
+    [
+     -6,
+     15
+    ]
+   ],
+   "e2": [
+    [
+     -27,
+     61
+    ],
+    [
+     -12,
+     27
+    ]
+   ],
+   "per_cusp": {
+    "z=0 (t=oo)": {
+     "content": 2,
+     "det_primitive": -24,
+     "equals_model_Gamma0_6_plus_3_orbit_of_Y2": true,
+     "index_in_T": "4",
+     "lattice_in_T_xyz": [
+      [
+       "2",
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0",
+       "2"
+      ]
+     ],
+     "primitive_gram": [
+      [
+       6,
+       -1,
+       12
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       12,
+       0,
+       24
+      ]
+     ]
+    },
+    "z=oo (t=0)": {
+     "content": 2,
+     "det_primitive": -24,
+     "equals_model_Gamma0_6_plus_3_orbit_of_Y2": false,
+     "index_in_T": "4",
+     "lattice_in_T_xyz": [
+      [
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "2",
+       "1"
+      ],
+      [
+       "0",
+       "0",
+       "2"
+      ]
+     ],
+     "primitive_gram": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       -1,
+       6,
+       12
+      ],
+      [
+       0,
+       12,
+       24
+      ]
+     ]
+    }
+   },
+   "words": {
+    "W3": "a T T T T T",
+    "g0": "t t t a t a b a T T T",
+    "g1": "T",
+    "g2": "t",
+    "g4": "t t t a b T T",
+    "g6": "t t a T a T T T"
+   }
+  }
+ },
+ "tier": "exact rational algebra on recognised generators; model of T = U + <12> (Duhr eq. (5.7), Tier L)",
+ "verdict": "ALL_EXPECTATIONS_MET"
+}

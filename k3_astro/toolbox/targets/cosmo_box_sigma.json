@@ -1,0 +1,367 @@
+{
+ "spec_version": 1,
+ "name": "cosmo_box_sigma",
+ "lean": {
+  "prefix": "PCB",
+  "namespace": "K3Astro.Proposed.CosmoBoxLattice"
+ },
+ "tier": "X",
+ "_note": "Regression target R5 (Σ-model, DESIGN.md §7). Coefficients = sympy expansion of the pinned repo lines k3_astro/check_k3_astro_cosmo_box.py:33-38 (q0..q5), copied from fixtures/pfop_selftest.json and re-checked by pfop.py transcription equality. Negative control q0 -> q0 + Σ^5 as in check_k3_astro_cosmo_box.py. Expected values are read from the certificates at run time. No number typed from memory. Normal-form target U+<4>+<4>+<-8> is the leading name of k3_astro/certificates/K3_ASTRO_COSMO_BOX_LATTICE.json: isometry.target (orbit convention (3,2)). eps_exp10 = -90 (the original script used 1e-60 with a mid-point test): at -70 six conjugated entries had ball radius 1.4e-40 to 3.5e-40, above the strict 1e-40 recognition bound; -90 is a precision setting, no number of the result is changed by it.",
+ "operator": {
+  "variable": "S",
+  "form": "d",
+  "coefficients": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -45810,
+    0,
+    76140,
+    0,
+    -40230,
+    0,
+    16380
+   ],
+   [
+    0,
+    0,
+    23688,
+    0,
+    97056,
+    0,
+    -348822,
+    0,
+    406260,
+    0,
+    -223002,
+    0,
+    73476
+   ],
+   [
+    0,
+    0,
+    0,
+    -23688,
+    0,
+    347289,
+    0,
+    -567333,
+    0,
+    506385,
+    0,
+    -251223,
+    0,
+    65754
+   ],
+   [
+    1692,
+    0,
+    -3964,
+    0,
+    -70908,
+    0,
+    274863,
+    0,
+    -318461,
+    0,
+    232539,
+    0,
+    -93867,
+    0,
+    19578
+   ],
+   [
+    0,
+    -1692,
+    0,
+    3964,
+    0,
+    -35411,
+    0,
+    71469,
+    0,
+    -68833,
+    0,
+    41291,
+    0,
+    -12972,
+    0,
+    2184
+   ],
+   [
+    0,
+    0,
+    564,
+    0,
+    -116,
+    0,
+    -2977,
+    0,
+    5470,
+    0,
+    -4774,
+    0,
+    2320,
+    0,
+    -565,
+    0,
+    78
+   ]
+  ],
+  "display": "Σ q_j(Σ) d^j/dΣ^j (McCune–Schwartz L5)",
+  "source_pin": {
+   "paper": "arXiv:2610.38725 appendix B eq. (eq:L5)",
+   "paper_location": "appB_box.tex l. 172-183 (eq:L5), as cited by k3_astro/certificates/K3_ASTRO_COSMO_BOX.json: operator",
+   "repo_transcription": {
+    "file": "k3_astro/check_k3_astro_cosmo_box.py",
+    "lines": [
+     33,
+     38
+    ],
+    "args": {}
+   }
+  },
+  "transforms": []
+ },
+ "analysis": {
+  "series_point": "1",
+  "integrality_N": 20,
+  "integrality_variants": [],
+  "sym2_root": false,
+  "quadratic_relation": {
+   "point": "1/2",
+   "order": 70
+  },
+  "pushdown": {
+   "k": 2
+  }
+ },
+ "monodromy": {
+  "base_point": "1/2",
+  "eps_exp10": -90,
+  "working_prec_bits": 400,
+  "recognition": {
+   "max_radius_exp10": -40,
+   "max_denominator": 100000000
+  },
+  "mum_point": "1",
+  "orbit_basis_words": "auto",
+  "infinity_loop": true,
+  "negative_control": {
+   "coefficient": 0,
+   "add": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "display": "q0 → q0 + Σ⁵",
+   "expect": "no_quadratic_relation"
+  }
+ },
+ "lattice": {
+  "sign_convention": "(3,2)",
+  "model": null,
+  "normal_form": {
+   "target": [
+    [
+     "U"
+    ],
+    [
+     "<4>"
+    ],
+    [
+     "<4>"
+    ],
+    [
+     "<-8>"
+    ]
+   ],
+   "negative_targets": []
+  },
+  "overlattices": true,
+  "subgroup_index": null
+ },
+ "prediction_fixed_before_run": null,
+ "regression": {
+  "expected": [
+   {
+    "toolbox": "OPERATOR.riemann_scheme",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_RIEMANN.json",
+    "key": "riemann_scheme",
+    "compare": "scheme_by_factor",
+    "note": "per irreducible factor of q5 (labels mapped through the factor polynomial), exponent multisets",
+    "variable": "S"
+   },
+   {
+    "toolbox": "OPERATOR.fuchs_relation.lhs",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_RIEMANN.json",
+    "key": "fuchs_sum",
+    "compare": "eq",
+    "note": "sum of exponents over all singular points (deg f multiplicity)"
+   },
+   {
+    "toolbox": "OPERATOR.quadratic_relation.kernel_dim",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_RIEMANN.json",
+    "key": "quadratic_relation.kernel_dim",
+    "compare": "eq",
+    "note": "quadratic relation at Σ = 1/2, order 70 (as the certificate)"
+   },
+   {
+    "toolbox": "OPERATOR.quadratic_relation.rank",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_RIEMANN.json",
+    "key": "quadratic_relation.rank",
+    "compare": "eq",
+    "note": "rank of the relation"
+   },
+   {
+    "toolbox": "OPERATOR.negative_control.quadratic_relation.kernel_dim",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_RIEMANN.json",
+    "key": "negative_control_kernel_dim_order40",
+    "compare": "eq",
+    "note": "q0 → q0 + Σ⁵, order 40: no relation"
+   },
+   {
+    "toolbox": "OPERATOR.negative_control.quadratic_relation.kernel_dim",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "negative_control_series_kernel_dim",
+    "compare": "eq",
+    "note": "same control, monodromy certificate"
+   },
+   {
+    "toolbox": "OPERATOR.pushdown.P_coefficients",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "P_coefficients_s",
+    "compare": "sympy_eq",
+    "note": "pushdown k = 2 computed in the Σ run"
+   },
+   {
+    "toolbox": "OPERATOR.pushdown.common_factor",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "common_factor",
+    "compare": "sympy_eq",
+    "note": "pushdown k = 2 computed in the Σ run"
+   },
+   {
+    "toolbox": "MONODROMY.orbit_lattice.{mum}.det",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "orbit_lattice_det",
+    "compare": "eq",
+    "note": "primitive orbit-lattice det of f(Σ=1), convention (3,2)",
+    "sign_convention": "(3,2)"
+   },
+   {
+    "toolbox": "LATTICE.orbit_lattice.{mum}.smith",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "orbit_lattice_smith",
+    "compare": "eq",
+    "note": "Smith invariants (with 1s)"
+   },
+   {
+    "toolbox": "MONODROMY.signature",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "orbit_lattice_signature",
+    "compare": "eq",
+    "note": "signature of the invariant form, convention (3,2)",
+    "sign_convention": "(3,2)"
+   },
+   {
+    "toolbox": "MONODROMY.orbit_lattice.{mum}.even",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "orbit_lattice_even",
+    "compare": "bool_eq",
+    "note": "evenness of the primitive orbit lattice"
+   },
+   {
+    "toolbox": "LATTICE.orbit_lattice.{mum}.primitive_gram",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "candidate_genus",
+    "compare": "genus_named",
+    "note": "genus equal to the named candidate (leading name of the certificate string), convention (3,2)",
+    "sign_convention": "(3,2)"
+   },
+   {
+    "toolbox": "LATTICE.orbit_lattice.{mum}.primitive_gram",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "orbit_lattice_primitive_gram",
+    "compare": "genus",
+    "note": "genus equal to the certificate's primitive Gram, convention (3,2)",
+    "sign_convention": "(3,2)"
+   },
+   {
+    "toolbox": "MONODROMY.apparent_confirmed",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "unipotent_0_norms_N_N2_N3",
+    "compare": "identity_loop",
+    "note": "loop at Σ = 0 contains the identity (toolbox); certificate norms of N, N², N³ all 0",
+    "point": "0"
+   },
+   {
+    "toolbox": "MONODROMY.apparent_confirmed",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "apparent_points",
+    "compare": "names_to_points",
+    "note": "loops = identity at the 4 roots of 26Σ⁴−41Σ²+47 (Σ = 0 excluded, compared above)",
+    "exclude": [
+     "0"
+    ]
+   },
+   {
+    "toolbox": "MONODROMY.worst_denominator",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX.json",
+    "key": "worst_denominator",
+    "compare": "eq",
+    "note": "informational: depends on the orbit basis"
+   },
+   {
+    "toolbox": "LATTICE.normal_form",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_LATTICE.json",
+    "key": "isometry.target",
+    "compare": "isometry_named",
+    "note": "explicit isometry to the certified target, verified exactly"
+   },
+   {
+    "toolbox": "LATTICE.discriminant_group.isotropic_subgroups_by_order",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_LATTICE.json",
+    "key": "isotropic_subgroups_by_order",
+    "compare": "eq",
+    "note": "all isotropic subgroups of A_L by order"
+   },
+   {
+    "toolbox": "LATTICE.discriminant_group.invariant_isotropic_subgroups_by_order",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_LATTICE.json",
+    "key": "invariant_isotropic_subgroups_by_order",
+    "compare": "eq",
+    "note": "monodromy-invariant isotropic subgroups by order"
+   },
+   {
+    "toolbox": "LATTICE.largest_invariant_even_overlattice.det",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_LATTICE.json",
+    "key": "largest_invariant_even_overlattice.det",
+    "compare": "eq",
+    "note": "det of the largest invariant even overlattice"
+   },
+   {
+    "toolbox": "LATTICE.largest_invariant_even_overlattice.gram",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_LATTICE.json",
+    "key": "largest_invariant_even_overlattice.genus_of",
+    "compare": "genus_named",
+    "note": "genus equal to each name listed by the certificate, convention (3,2)",
+    "sign_convention": "(3,2)"
+   },
+   {
+    "toolbox": "LATTICE.other_mum_points.-1.index_in_L",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_LATTICE.json",
+    "key": "orbit_spans.orbit(f(Σ=-1)).index_in_L",
+    "compare": "eq",
+    "note": "other MUM point Σ = −1: orbit of the primitive MUM vector, index in L",
+    "level": null
+   }
+  ]
+ }
+}

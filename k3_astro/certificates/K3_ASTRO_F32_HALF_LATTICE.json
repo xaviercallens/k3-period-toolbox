@@ -1,0 +1,129 @@
+{
+ "certificate": "K3_ASTRO_F32_HALF_LATTICE",
+ "checker": "k3_astro/check_k3_astro_f32_half_lattice.py",
+ "conjugate_model_level2": {
+  "content": 2,
+  "det_primitive": -8,
+  "e": [
+   [
+    -1,
+    1
+   ],
+   [
+    -2,
+    1
+   ]
+  ],
+  "index_in_T2": "4",
+  "intertwiners": 48
+ },
+ "content": 1,
+ "deviation_level1_control_invalid": {
+  "all_lower_left_entries_pm2": true,
+  "content": 4,
+  "det_primitive": -8,
+  "e": [
+   [
+    -1,
+    1
+   ],
+   [
+    -2,
+    1
+   ]
+  ],
+  "index_in_T1": "16",
+  "intertwiners": 48
+ },
+ "group_words": {
+  "W4": "T T T T T T a T T T T T T",
+  "g0": "T",
+  "g1": "t",
+  "g2": "a T a",
+  "g4": "t a t a"
+ },
+ "index_in_T": "1",
+ "link": {
+  "P": [
+   [
+    "0",
+    "1",
+    "1"
+   ],
+   [
+    "-1",
+    "0",
+    "4"
+   ],
+   [
+    "0",
+    "0",
+    "1"
+   ]
+  ],
+  "admissible": 100,
+  "e": [
+   [
+    0,
+    1
+   ],
+   [
+    -4,
+    0
+   ]
+  ],
+  "s": 1,
+  "sign": "-1"
+ },
+ "negative_controls": {
+  "W2_level2": {
+   "candidates_integral": 102,
+   "intertwiners": 0
+  },
+  "W8_level8": {
+   "candidates_integral": 102,
+   "intertwiners": 0
+  }
+ },
+ "orbit_lattice_in_T": [
+  [
+   "1",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "1",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "1"
+  ]
+ ],
+ "prediction_fixed_before_run": "group \u03930(4)+ (KLM; DHNT15), T = H+<8> (DHNT15) => orbit lattice index 1 in U+<8>, det -8 (commit d75c2b8)",
+ "reading": "prediction confirmed: the monodromy group is \u03930(4)+ and the orbit lattice is T_4 = U \u2295 \u27e88\u27e9 itself (Fricke group, index 1), in the binary-form model; T = H \u2295 \u27e88\u27e9 itself is DHNT15's statement (Tier L); in the conjugate model \u03930(2) on U \u2295 \u27e84\u27e9 the same lattice appears with index 4",
+ "splitting": {
+  "base_change_columns_f_e_w": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    -256,
+    -1,
+    -8
+   ],
+   [
+    64,
+    0,
+    1
+   ]
+  ],
+  "d": 8
+ },
+ "verdict": "ALL_EXPECTATIONS_MET",
+ "wrong_type_level4_candidates": 0
+}

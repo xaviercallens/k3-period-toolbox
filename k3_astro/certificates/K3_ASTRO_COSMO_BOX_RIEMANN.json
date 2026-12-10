@@ -1,0 +1,65 @@
+{
+ "certificate": "K3_ASTRO_COSMO_BOX_RIEMANN",
+ "checker": "k3_astro/check_k3_astro_cosmo_box.py",
+ "fuchs_sum": "120",
+ "input": "arXiv:2610.38725 appB_box.tex l. 172-186 (eq:L5, eq:quadrel)",
+ "negative_control_kernel_dim_order40": 0,
+ "quadratic_relation": {
+  "kernel_dim": 1,
+  "order": 70,
+  "rank": 5
+ },
+ "riemann_scheme": {
+  "-1": [
+   "0",
+   "0",
+   "0",
+   "1",
+   "2"
+  ],
+  "0": [
+   "0",
+   "1",
+   "2",
+   "4",
+   "6"
+  ],
+  "1": [
+   "0",
+   "0",
+   "0",
+   "1",
+   "2"
+  ],
+  "26S^4-41S^2+47": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "3S^2+1": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "1/2"
+  ],
+  "S^4-4S^2+12": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "1/2"
+  ],
+  "inf": [
+   "1",
+   "2",
+   "3",
+   "5",
+   "7"
+  ]
+ },
+ "status": "EXPLORATORY (Tier X)",
+ "verdict": "ALL_EXPECTATIONS_MET"
+}

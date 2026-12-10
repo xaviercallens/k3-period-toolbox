@@ -1,0 +1,323 @@
+{
+ "spec_version": 1,
+ "name": "cosmo_box_s",
+ "lean": {
+  "prefix": "PCS",
+  "namespace": "K3Astro.Proposed.CosmoBoxSLattice"
+ },
+ "tier": "X",
+ "_note": "Regression target R5 (s-model, DESIGN.md §7). NOT retyped: same pinned Σ-operator coefficients as targets/cosmo_box_sigma.json (re-checked against k3_astro/check_k3_astro_cosmo_box.py:33-38), then transforms [pushdown k = 2] (s = Σ²). Negative control P0 -> P0 + s^4 on the pushed-down d-form, as in check_k3_astro_cosmo_box_s_model.py. Expected values are read from the certificates at run time. No number typed from memory.",
+ "operator": {
+  "variable": "S",
+  "form": "d",
+  "coefficients": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -45810,
+    0,
+    76140,
+    0,
+    -40230,
+    0,
+    16380
+   ],
+   [
+    0,
+    0,
+    23688,
+    0,
+    97056,
+    0,
+    -348822,
+    0,
+    406260,
+    0,
+    -223002,
+    0,
+    73476
+   ],
+   [
+    0,
+    0,
+    0,
+    -23688,
+    0,
+    347289,
+    0,
+    -567333,
+    0,
+    506385,
+    0,
+    -251223,
+    0,
+    65754
+   ],
+   [
+    1692,
+    0,
+    -3964,
+    0,
+    -70908,
+    0,
+    274863,
+    0,
+    -318461,
+    0,
+    232539,
+    0,
+    -93867,
+    0,
+    19578
+   ],
+   [
+    0,
+    -1692,
+    0,
+    3964,
+    0,
+    -35411,
+    0,
+    71469,
+    0,
+    -68833,
+    0,
+    41291,
+    0,
+    -12972,
+    0,
+    2184
+   ],
+   [
+    0,
+    0,
+    564,
+    0,
+    -116,
+    0,
+    -2977,
+    0,
+    5470,
+    0,
+    -4774,
+    0,
+    2320,
+    0,
+    -565,
+    0,
+    78
+   ]
+  ],
+  "display": "Σ q_j(Σ) d^j/dΣ^j (McCune–Schwartz L5)",
+  "source_pin": {
+   "paper": "arXiv:2610.38725 appendix B eq. (eq:L5)",
+   "paper_location": "appB_box.tex l. 172-183 (eq:L5), as cited by k3_astro/certificates/K3_ASTRO_COSMO_BOX.json: operator",
+   "repo_transcription": {
+    "file": "k3_astro/check_k3_astro_cosmo_box.py",
+    "lines": [
+     33,
+     38
+    ],
+    "args": {}
+   }
+  },
+  "transforms": [
+   {
+    "kind": "pushdown",
+    "k": 2
+   }
+  ]
+ },
+ "analysis": {
+  "series_point": "1",
+  "integrality_N": 20,
+  "integrality_variants": [],
+  "sym2_root": false,
+  "quadratic_relation": {
+   "point": "1/4",
+   "order": 60
+  },
+  "pushdown": null
+ },
+ "monodromy": {
+  "base_point": "1/4",
+  "eps_exp10": -70,
+  "working_prec_bits": 400,
+  "recognition": {
+   "max_radius_exp10": -40,
+   "max_denominator": 100000000
+  },
+  "mum_point": "1",
+  "orbit_basis_words": "auto",
+  "infinity_loop": true,
+  "negative_control": {
+   "coefficient": 0,
+   "add": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "display": "P0 → P0 + s⁴",
+   "expect": "recognition_fails"
+  }
+ },
+ "lattice": {
+  "sign_convention": "(3,2)",
+  "model": null,
+  "normal_form": null,
+  "overlattices": false,
+  "subgroup_index": {
+   "kind": "pushdown_even_winding",
+   "k": 2,
+   "center": "0"
+  }
+ },
+ "prediction_fixed_before_run": null,
+ "regression": {
+  "expected": [
+   {
+    "toolbox": "OPERATOR.operator_d_form",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "P_coefficients_s",
+    "compare": "coeff_lists_sympy_eq",
+    "note": "the s-operator obtained by the pushdown transform equals the certified P_j",
+    "variable": "s"
+   },
+   {
+    "toolbox": "OPERATOR.transforms_applied.0.common_factor",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "common_factor",
+    "compare": "sympy_eq",
+    "note": "common factor removed by the pushdown"
+   },
+   {
+    "toolbox": "OPERATOR.riemann_scheme",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "riemann_scheme_s",
+    "compare": "scheme_by_factor",
+    "note": "per irreducible factor, exponent multisets",
+    "variable": "s"
+   },
+   {
+    "toolbox": "OPERATOR.fuchs_relation.lhs",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "fuchs_sum",
+    "compare": "eq",
+    "note": "sum of exponents"
+   },
+   {
+    "toolbox": "OPERATOR.quadratic_relation.kernel_dim",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "quadratic_relation_s.kernel_dim",
+    "compare": "eq",
+    "note": "at s = 1/4, order 60 (as the certificate)"
+   },
+   {
+    "toolbox": "OPERATOR.quadratic_relation.rank",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "quadratic_relation_s.rank",
+    "compare": "eq",
+    "note": "rank of the relation"
+   },
+   {
+    "toolbox": "OPERATOR.negative_control.quadratic_relation.kernel_dim",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MODEL.json",
+    "key": "negative_control_kernel_dim_order40",
+    "compare": "eq",
+    "note": "P0 → P0 + s⁴, order 40: no relation"
+   },
+   {
+    "toolbox": "MONODROMY.orbit_lattice.{mum}.det",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "orbit_lattice_Gs.det_primitive",
+    "compare": "eq",
+    "note": "G_s orbit lattice of f(s=1), convention (3,2)",
+    "sign_convention": "(3,2)"
+   },
+   {
+    "toolbox": "MONODROMY.subgroup_index.orbit_lattice_G.smith",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "orbit_lattice_Gs.smith",
+    "compare": "eq",
+    "note": "Smith invariants of the G_s orbit lattice",
+    "level": null
+   },
+   {
+    "toolbox": "MONODROMY.orbit_lattice.{mum}.primitive_gram",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "orbit_lattice_Gs.gram_primitive",
+    "compare": "genus",
+    "note": "genus of the G_s orbit lattice, convention (3,2)",
+    "sign_convention": "(3,2)"
+   },
+   {
+    "toolbox": "MONODROMY.subgroup_index.orbit_lattice_H_det_primitive",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "orbit_lattice_GSigma_det_primitive",
+    "compare": "eq",
+    "note": "orbit lattice of the even-winding subgroup G_Σ'",
+    "level": null
+   },
+   {
+    "toolbox": "MONODROMY.subgroup_index.orbit_lattice_index_H_in_G",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "orbit_lattice_Gs.index_of_GSigma_orbit_lattice_in_it",
+    "compare": "eq",
+    "note": "index of the G_Σ' orbit lattice in the G_s one",
+    "level": null
+   },
+   {
+    "toolbox": "MONODROMY.subgroup_index.index",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "index_Gs_over_GSigma",
+    "compare": "eq",
+    "note": "[G_s : G_Σ'], decided by the O(A_L) image test",
+    "level": null
+   },
+   {
+    "toolbox": "MONODROMY.subgroup_index.discriminant_group.R0_image_outside_image_of_H",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "discriminant_group.R0_image_in_image_of_GSigma",
+    "compare": "bool_neg",
+    "note": "the discriminant-group test: R0 outside the image of G_Σ' (toolbox) = not inside (certificate)",
+    "level": null
+   },
+   {
+    "toolbox": "MONODROMY.subgroup_index.discriminant_group.order_image_H",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "discriminant_group.order_image_GSigma",
+    "compare": "eq",
+    "note": "order of the image of G_Σ' in O(A_L)",
+    "level": null
+   },
+   {
+    "toolbox": "MONODROMY.subgroup_index.discriminant_group.invariants",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "discriminant_group.invariants",
+    "compare": "eq",
+    "note": "discriminant group invariants",
+    "level": null
+   },
+   {
+    "toolbox": "MONODROMY.spinor_norm_classes_zassenhaus",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "spinor_norm_classes_zassenhaus",
+    "compare": "by_point",
+    "note": "Zassenhaus spinor classes, loops matched through singular_points",
+    "certificate_points_key": "singular_points"
+   },
+   {
+    "toolbox": "MONODROMY.negative_control.failing_entries",
+    "certificate": "k3_astro/certificates/K3_ASTRO_COSMO_BOX_S_MONODROMY.json",
+    "key": "negative_control_failing_entries",
+    "compare": "gt0",
+    "note": "P0 → P0 + s⁴; count depends on the basis: compared as > 0"
+   }
+  ]
+ }
+}

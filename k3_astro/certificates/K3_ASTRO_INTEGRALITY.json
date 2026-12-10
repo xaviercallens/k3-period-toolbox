@@ -1,0 +1,309 @@
+{
+  "N": 60,
+  "certificate": "K3_ASTRO_INTEGRALITY",
+  "checker": "k3_astro/check_k3_astro_integrality.py",
+  "classical": {
+    "(10,4,64,0)": "Gorodetsky p. 2 (α) Domb numbers; agrees term by term to N",
+    "(17,5,1,0)": "Gorodetsky p. 2 (γ) Apéry numbers; agrees term by term to N",
+    "(2,1,4,0)": "not in Gorodetsky's p. 2 sporadic table (c = a^2: degenerate case)"
+  },
+  "instances": {
+    "K3_banana_U+<12>": {
+      "order3": {
+        "first_nonintegral_index": null,
+        "first_terms": [
+          "1",
+          "4",
+          "28",
+          "256",
+          "2716",
+          "31504"
+        ],
+        "order_checked": 60,
+        "value_there": null,
+        "verdict": "PASS(60)"
+      },
+      "params": [
+        10,
+        4,
+        64,
+        0
+      ],
+      "partner": {
+        "first_nonintegral_index": null,
+        "first_terms": [
+          "1",
+          "2",
+          "12",
+          "104",
+          "1078",
+          "12348"
+        ],
+        "order_checked": 60,
+        "value_there": null,
+        "verdict": "PASS(60)"
+      },
+      "variable": "z = 1/t, after y = z F (BKV eq. (2.2.2))"
+    },
+    "K3_no1_4PM": {
+      "order3": {
+        "first_nonintegral_index": 2,
+        "first_terms": [
+          "1",
+          "1",
+          "11/8",
+          "17/8",
+          "1787/512",
+          "3047/512"
+        ],
+        "order_checked": 60,
+        "value_there": "11/8",
+        "verdict": "NOT_INTEGRAL"
+      },
+      "params": [
+        2,
+        1,
+        4,
+        0
+      ],
+      "partner": {
+        "first_nonintegral_index": 1,
+        "first_terms": [
+          "1",
+          "1/2",
+          "9/16",
+          "25/32",
+          "1225/1024",
+          "3969/2048"
+        ],
+        "order_checked": 60,
+        "value_there": "1/2",
+        "verdict": "NOT_INTEGRAL"
+      },
+      "printed_variable_z": {
+        "order3": {
+          "first_nonintegral_index": 1,
+          "first_terms": [
+            "1",
+            "1/2",
+            "11/32",
+            "17/64",
+            "1787/8192",
+            "3047/16384"
+          ],
+          "order_checked": 60,
+          "value_there": "1/2",
+          "verdict": "NOT_INTEGRAL"
+        },
+        "partner": {
+          "first_nonintegral_index": 1,
+          "first_terms": [
+            "1",
+            "1/4",
+            "9/64",
+            "25/256",
+            "1225/16384",
+            "3969/65536"
+          ],
+          "order_checked": 60,
+          "value_there": "1/4",
+          "verdict": "NOT_INTEGRAL"
+        }
+      },
+      "variable": "w = z/2, after y = z^(1/2) F (z = x^2, KNSP eq. (8))"
+    },
+    "K3_no2_Apery": {
+      "order3": {
+        "first_nonintegral_index": null,
+        "first_terms": [
+          "1",
+          "5",
+          "73",
+          "1445",
+          "33001",
+          "819005"
+        ],
+        "order_checked": 60,
+        "value_there": null,
+        "verdict": "PASS(60)"
+      },
+      "params": [
+        17,
+        5,
+        1,
+        0
+      ],
+      "partner": {
+        "first_nonintegral_index": 1,
+        "first_terms": [
+          "1",
+          "5/2",
+          "267/8",
+          "10225/16",
+          "1836275/128",
+          "90191115/256"
+        ],
+        "order_checked": 60,
+        "value_there": "5/2",
+        "verdict": "NOT_INTEGRAL"
+      },
+      "variable": "z = x^2 (KNSP eq. (14))"
+    }
+  },
+  "post_hoc_rescaling": {
+    "_what": "Added AFTER the main results were seen. mu^n * coefficient for the smallest mu in the list giving integrality to order N (finite evidence, PASS(N), not a proof). mu = 1 means integral as normalised. Partner integrality is normalisation-dependent; this reproduces the K3-DarkMatter K3_CRITERIA.md C3 note (AM-2, D8'), where the constant is an attribute, never a gate. No ranking is drawn. Pre-existing prose nit, not edited: PartnerOperators.lean docstring of s18_P2 ('s7 is the ONLY one ... integral') omits the normalisation.",
+    "mu_list": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "values": {
+      "K3_banana_U+<12>": {
+        "order3": 1,
+        "partner": 1
+      },
+      "K3_no1_4PM": {
+        "order3": 8,
+        "partner": 8
+      },
+      "K3_no2_Apery": {
+        "order3": 1,
+        "partner": 4
+      },
+      "s10": {
+        "order3": 1,
+        "partner": 2
+      },
+      "s18": {
+        "order3": 1,
+        "partner": 2
+      },
+      "s7": {
+        "order3": 1,
+        "partner": 1
+      }
+    }
+  },
+  "rule": "template variable; u_0 = 1 (order 3), a_0 = 1 (order-2 partner); PASS(N) or first non-integral index; integrality is normalisation-dependent, not intrinsic",
+  "stream1_controls": {
+    "s10": {
+      "order3": {
+        "first_nonintegral_index": null,
+        "first_terms": [
+          "1",
+          "2",
+          "18",
+          "164",
+          "1810",
+          "21252"
+        ],
+        "order_checked": 60,
+        "value_there": null,
+        "verdict": "PASS(60)"
+      },
+      "params": [
+        6,
+        2,
+        -64,
+        4
+      ],
+      "partner": {
+        "first_nonintegral_index": 2,
+        "first_terms": [
+          "1",
+          "1",
+          "17/2",
+          "147/2",
+          "6363/8",
+          "73647/8"
+        ],
+        "order_checked": 60,
+        "value_there": "17/2",
+        "verdict": "NOT_INTEGRAL"
+      }
+    },
+    "s18": {
+      "order3": {
+        "first_nonintegral_index": null,
+        "first_terms": [
+          "1",
+          "6",
+          "54",
+          "564",
+          "6390",
+          "76356"
+        ],
+        "order_checked": 60,
+        "value_there": null,
+        "verdict": "PASS(60)"
+      },
+      "params": [
+        14,
+        6,
+        192,
+        -12
+      ],
+      "partner": {
+        "first_nonintegral_index": 2,
+        "first_terms": [
+          "1",
+          "3",
+          "45/2",
+          "429/2",
+          "18387/8",
+          "211653/8"
+        ],
+        "order_checked": 60,
+        "value_there": "45/2",
+        "verdict": "NOT_INTEGRAL"
+      }
+    },
+    "s7": {
+      "order3": {
+        "first_nonintegral_index": null,
+        "first_terms": [
+          "1",
+          "4",
+          "48",
+          "760",
+          "13840",
+          "273504"
+        ],
+        "order_checked": 60,
+        "value_there": null,
+        "verdict": "PASS(60)"
+      },
+      "params": [
+        13,
+        4,
+        -27,
+        3
+      ],
+      "partner": {
+        "first_nonintegral_index": null,
+        "first_terms": [
+          "1",
+          "2",
+          "22",
+          "336",
+          "6006",
+          "117348"
+        ],
+        "order_checked": 60,
+        "value_there": null,
+        "verdict": "PASS(60)"
+      }
+    }
+  },
+  "tier": "exact arithmetic, producer = verifier; finite order only",
+  "verdict": "ALL_EXPECTATIONS_MET"
+}

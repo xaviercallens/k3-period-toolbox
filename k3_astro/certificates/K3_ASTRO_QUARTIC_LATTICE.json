@@ -1,0 +1,95 @@
+{
+ "certificate": "K3_ASTRO_QUARTIC_LATTICE",
+ "checker": "k3_astro/check_k3_astro_quartic_lattice.py",
+ "content": 1,
+ "group_words": {
+  "W2": "T T T T T T a T T T T T T",
+  "g0": "t a t a",
+  "g1": "a T a",
+  "g2": "T"
+ },
+ "index_in_T": "1",
+ "link": {
+  "P": [
+   [
+    "0",
+    "1",
+    "1"
+   ],
+   [
+    "-1",
+    "0",
+    "2"
+   ],
+   [
+    "0",
+    "0",
+    "1"
+   ]
+  ],
+  "admissible": 100,
+  "e": [
+   [
+    0,
+    1
+   ],
+   [
+    -2,
+    0
+   ]
+  ],
+  "s": 1,
+  "sign": "-1"
+ },
+ "negative_controls": {
+  "det1_elliptic_level2": {
+   "candidates_integral": 32,
+   "intertwiners": 0
+  },
+  "sl2_involutions_level1": {
+   "candidates_integral": 102,
+   "intertwiners": 0
+  }
+ },
+ "orbit_lattice_in_T": [
+  [
+   "1",
+   "0",
+   "0"
+  ],
+  [
+   "0",
+   "1",
+   "0"
+  ],
+  [
+   "0",
+   "0",
+   "1"
+  ]
+ ],
+ "prediction_fixed_before_run": "group \u03930(2)+ (KLM; Smith), T = U+<4> (Smith) => orbit lattice index 1 (commit e11cc64)",
+ "reading": "prediction confirmed: the monodromy group is \u03930(2)+ and the orbit lattice is T = U \u2295 \u27e84\u27e9 itself (Fricke group, index 1), in the binary-form model; T itself is Smith's statement (Tier L)",
+ "smith_klm_operator_link": "x = 1/(256 \u03bb\u2074), gauge \u03bb\u207b\u00b9, PASS(16) (Smith tex l. 2229)",
+ "splitting": {
+  "base_change_columns_f_e_w": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    -128,
+    -1,
+    -8
+   ],
+   [
+    32,
+    0,
+    1
+   ]
+  ],
+  "d": 4
+ },
+ "verdict": "ALL_EXPECTATIONS_MET"
+}

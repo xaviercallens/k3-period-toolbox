@@ -1,0 +1,100 @@
+{
+ "spec_version": 1,
+ "name": "f32_half",
+ "lean": {"prefix": "PF", "namespace": "K3Astro.Proposed.F32HalfLattice"},
+ "tier": "confirmation",
+ "_note": "Regression target R4 (DESIGN.md §7). Coefficients obtained by expanding the pinned repo line (k3_astro/independent/f32_half_monodromy.sage:31, op(c3) with c3 = 2) with sympy and checked by pfop.py transcription equality; negative-control deltas = sympy expansion of op(3) minus op(2), i.e. one factor (2θ+1) → (3θ+1), as in the existing script. Expected values are read from the certificates at run time. No number typed from memory.",
+ "operator": {
+  "variable": "x",
+  "form": "theta",
+  "coefficients": [[0, -8], [0, -48], [0, -96], [1, -64]],
+  "display": "θ³ − 8x(2θ+1)³",
+  "source_pin": {
+   "paper": "Klemm–Lerche–Mayr hep-th/9506112, operator table, model K_C = X_{2,2,2}",
+   "paper_location": "k3_astro/F32_HALF_AUDIT.md:5 (PDF text of the review cache strings_attr/pdf/hep-th_9506112.txt, l. 185)",
+   "repo_transcription": {"file": "k3_astro/independent/f32_half_monodromy.sage", "line": 31, "args": {"c3": 2}}
+  },
+  "transforms": []
+ },
+ "analysis": {
+  "series_point": "0",
+  "integrality_N": 60,
+  "integrality_variants": [{"label": "template", "transforms": [], "normalise": "u0=1"}],
+  "sym2_root": true,
+  "quadratic_relation": null,
+  "pushdown": null
+ },
+ "monodromy": {
+  "base_point": "1/128",
+  "eps_exp10": -70,
+  "working_prec_bits": 400,
+  "recognition": {"max_radius_exp10": -40, "max_denominator": 100000000},
+  "mum_point": "0",
+  "orbit_basis_words": "auto",
+  "infinity_loop": true,
+  "negative_control": {"add_by_coefficient": [{"coefficient": 1, "add": [0, -8]}, {"coefficient": 2, "add": [0, -32]}, {"coefficient": 3, "add": [0, -32]}],
+                       "display": "(2θ+1) → (3θ+1) in one factor", "expect": "recognition_fails"},
+  "skip_sage_reference": "k3_astro/certificates/K3_ASTRO_F32_HALF_MONODROMY.json"
+ },
+ "lattice": {
+  "sign_convention": "(2,1)",
+  "model": {
+   "kind": "gamma0_plus",
+   "level": 4,
+   "atkin_lehner": [4],
+   "reflection_types": [4],
+   "cusp_word": "0",
+   "search_box": 12,
+   "negative_models": [{"name": "W2_level2", "level": 2, "reflection_types": [2]},
+                       {"name": "W8_level8", "level": 8, "reflection_types": [8]},
+                       {"name": "wrong_type_level4", "level": 4, "reflection_types": [1]}],
+   "cross_models": [{"name": "conjugate_level2", "level": 2, "reflection_types": [1]}]
+  },
+  "normal_form": {"target": [["U"], ["<8>"]], "negative_targets": []},
+  "overlattices": false,
+  "subgroup_index": null
+ },
+ "prediction_fixed_before_run": {
+  "text": "group Γ0(4)+ (KLM; DHNT15), T = H+<8> (DHNT15) => orbit lattice index 1 in U+<8>, det -8 (commit d75c2b8)",
+  "commit": "d75c2b8",
+  "source": "k3_astro/F32_HALF_AUDIT.md"
+ },
+ "regression": {
+  "expected": [
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.det", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_MONODROMY.json",
+    "key": "orbit_lattice_det", "compare": "eq", "sign_convention": "(2,1)", "note": "primitive orbit-lattice det, convention (2,1)"},
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.primitive_gram", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_MONODROMY.json",
+    "key": "orbit_lattice_primitive_gram", "compare": "genus", "sign_convention": "(2,1)", "note": "genus of the primitive orbit lattice, convention (2,1)"},
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.smith", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_MONODROMY.json",
+    "key": "orbit_lattice_primitive_gram", "compare": "smith_of", "note": "toolbox Smith invariants vs Smith of the certificate Gram"},
+   {"toolbox": "MONODROMY.negative_control.failing_entries", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_MONODROMY.json",
+    "key": "negative_control_failing_entries", "compare": "gt0", "note": "count depends on the basis: compared as > 0"},
+   {"toolbox": "LATTICE.model.index_in_T", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "index_in_T", "compare": "eq", "level": 4, "note": "index in T_4 = U+<8>, level 4"},
+   {"toolbox": "LATTICE.model.content", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "content", "compare": "eq", "level": 4, "note": "level 4"},
+   {"toolbox": "LATTICE.model.splitting.d", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "splitting.d", "compare": "eq", "level": 4, "note": "U+<2N> splitting of T_4, level 4"},
+   {"toolbox": "LATTICE.model.link.sign_i.0", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "link.sign", "compare": "eq", "level": 4, "note": "central sign of the reflection vs W4, level 4"},
+   {"toolbox": "LATTICE.model.group_words", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "group_words", "compare": "keys", "level": 4, "note": "every projective generator of Γ0(4)+ has a word (key set complete)"},
+   {"toolbox": "LATTICE.model.cross_models.level2_types[1].index_in_T", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "conjugate_model_level2.index_in_T2", "compare": "eq", "level": 2, "note": "cross model: Γ0(2) with an elliptic involution on T_2 = U+<4>, index at level 2 (differs from the level-4 index)"},
+   {"toolbox": "LATTICE.model.cross_models.level2_types[1].det_primitive", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "conjugate_model_level2.det_primitive", "compare": "eq", "level": 2, "note": "cross model, level 2: primitive det"},
+   {"toolbox": "LATTICE.model.negative_models.level2_types[2].intertwiners", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "negative_controls.W2_level2.intertwiners", "compare": "eq", "level": 2, "note": "= 0 expected, level 2 Fricke involutions (negative model)"},
+   {"toolbox": "LATTICE.model.negative_models.level8_types[8].intertwiners", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "negative_controls.W8_level8.intertwiners", "compare": "eq", "level": 8, "note": "= 0 expected, level 8 Fricke involutions (negative model)"},
+   {"toolbox": "LATTICE.model.negative_models.level4_types[1].candidates_integral.0", "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "wrong_type_level4_candidates", "compare": "eq", "level": 4, "note": "elliptic (type 1) involution candidates acting integrally on T_4, level 4"},
+   {"toolbox": null, "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_MONODROMY.json",
+    "key": "prediction_fixed_before_run", "compare": "not_reproduced",
+    "reason": "a pre-registration record, not a computed invariant: the spec's prediction_fixed_before_run.text is a verbatim copy of this string (checked outside the comparator) and is only echoed in the audit"},
+   {"toolbox": null, "certificate": "k3_astro/certificates/K3_ASTRO_F32_HALF_LATTICE.json",
+    "key": "deviation_level1_control_invalid", "compare": "not_reproduced",
+    "reason": "the level-1 control of the prediction is invalid for this group (Γ0(4)+ ≅ Γ0(2) ⊂ SL2(Z)); it is a documented deviation of check_k3_astro_f32_half_lattice.py, not a negative model of the toolbox"}
+  ]
+ }
+}

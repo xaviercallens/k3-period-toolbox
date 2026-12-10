@@ -1,0 +1,96 @@
+{
+ "spec_version": 1,
+ "name": "apery",
+ "lean": {"prefix": "PA", "namespace": "K3Astro.Proposed.AperyLattice"},
+ "tier": "confirmation",
+ "_note": "Regression target R2 (DESIGN.md §7). Coefficients = expansion of the pinned repo line (k3_astro/independent/apery_monodromy.sage:31, a17 = 17) as in fixtures/pfop_selftest.json, re-checked by pfop.py transcription equality. Negative control re-evaluates the pinned line with a17 = 18 (17θ² → 18θ²). Normal-form target U+<12> is read from the prediction text of K3_ASTRO_APERY_MONODROMY.json. Expected values are read from the certificates at run time. No number typed from memory.",
+ "operator": {
+  "variable": "z",
+  "form": "theta",
+  "coefficients": [[0, -5, 1], [0, -27, 3], [0, -51, 3], [1, -34, 1]],
+  "display": "θ³ − z(2θ+1)(17θ²+17θ+5) + z²(θ+1)³",
+  "source_pin": {
+   "paper": "KNSP arXiv:2401.07899 eq. (14) = Vanhove arXiv:2612.06116 eq. (68)",
+   "paper_location": "k3_astro/independent/apery_monodromy.sage:3-4 (header transcription of the source)",
+   "repo_transcription": {"file": "k3_astro/independent/apery_monodromy.sage", "line": 31, "args": {"a17": 17}}
+  },
+  "transforms": []
+ },
+ "analysis": {
+  "series_point": "0",
+  "integrality_N": 60,
+  "integrality_variants": [{"label": "template", "transforms": [], "normalise": "u0=1"}],
+  "sym2_root": true,
+  "quadratic_relation": null,
+  "pushdown": null
+ },
+ "monodromy": {
+  "base_point": "1/100",
+  "eps_exp10": -70,
+  "working_prec_bits": 400,
+  "recognition": {"max_radius_exp10": -40, "max_denominator": 100000000},
+  "mum_point": "0",
+  "orbit_basis_words": "auto",
+  "infinity_loop": true,
+  "negative_control": {"args": {"a17": 18}, "display": "17θ² → 18θ²", "expect": "recognition_fails"},
+  "skip_sage_reference": "k3_astro/certificates/K3_ASTRO_APERY_MONODROMY.json"
+ },
+ "lattice": {
+  "sign_convention": "(2,1)",
+  "model": {
+   "kind": "gamma0_plus",
+   "level": 6,
+   "atkin_lehner": [6],
+   "reflection_types": [6, 6],
+   "cusp_word": "0",
+   "search_box": 12,
+   "negative_models": [{"name": "level6_types[2, 2]", "level": 6, "reflection_types": [2, 2]},
+                       {"name": "level6_types[3, 3]", "level": 6, "reflection_types": [3, 3]}],
+   "cross_models": []
+  },
+  "normal_form": {"target": [["U"], ["<12>"]], "negative_targets": []},
+  "overlattices": false,
+  "subgroup_index": null
+ },
+ "prediction_fixed_before_run": {
+  "text": "T = U+<12> (Peters; Peters–Stienstra), group Γ0(6)+6 (Chan–Verrill) => orbit lattice index 1",
+  "commit": "d3355f7",
+  "source": "k3_astro/APERY_FERMI_AUDIT.md; k3_astro/certificates/K3_ASTRO_APERY_MONODROMY.json: prediction_fixed_before_run"
+ },
+ "regression": {
+  "expected": [
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.det", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_MONODROMY.json",
+    "key": "orbit_lattice_det", "compare": "eq", "sign_convention": "(2,1)", "note": "primitive orbit-lattice det, convention (2,1)"},
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.primitive_gram", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_MONODROMY.json",
+    "key": "orbit_lattice_primitive_gram", "compare": "genus", "sign_convention": "(2,1)", "note": "genus of the primitive orbit lattice, convention (2,1)"},
+   {"toolbox": "MONODROMY.orbit_lattice.{mum}.smith", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_MONODROMY.json",
+    "key": "orbit_lattice_primitive_gram", "compare": "smith_of", "note": "toolbox Smith invariants vs Smith of the certificate Gram"},
+   {"toolbox": "MONODROMY.mum_vectors.inf", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_MONODROMY.json",
+    "key": "maximally_unipotent_products", "compare": "nonempty", "note": "∞ is MUM: toolbox exact (A−1)^m = 0 ≠ (A−1)^(m−1) on the independently computed ∞ loop; certificate lists the MUM products"},
+   {"toolbox": "MONODROMY.negative_control.failing_entries", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_MONODROMY.json",
+    "key": "negative_control_failing_entries", "compare": "gt0", "note": "17θ² → 18θ²; count depends on the basis: compared as > 0"},
+   {"toolbox": "LATTICE.model.index_in_T", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_LATTICE.json",
+    "key": "index_in_T", "compare": "eq", "level": 6, "note": "index in T_6 = U+<12>, level 6"},
+   {"toolbox": "LATTICE.model.content", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_LATTICE.json",
+    "key": "content", "compare": "eq", "level": 6, "note": "level 6"},
+   {"toolbox": "LATTICE.model.splitting.d", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_LATTICE.json",
+    "key": "splitting.d", "compare": "eq", "level": 6, "note": "U+<2N> splitting, level 6"},
+   {"toolbox": "LATTICE.model.group_words", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_LATTICE.json",
+    "key": "group_words", "compare": "keys", "level": 6, "note": "every generator of Γ0(6)+6 has a word (key set complete)"},
+   {"toolbox": "LATTICE.normal_form", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_LATTICE.json",
+    "key": "reading", "compare": "isometry_named", "name_pattern": "orbit lattice is T = (\\S+ ⊕ \\S+)", "note": "review fix 2026-12-10: explicit verified isometry of the primitive orbit lattice to the lattice named in the certificate reading (index 1, so the orbit lattice is T_6)"},
+   {"toolbox": "LATTICE.model.negative_models.level6_types[2, 2]", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_LATTICE.json",
+    "key": "verdict", "compare": "negative_model_real", "level": 6, "note": "review fix 2026-12-10: 0 intertwiners with W2-type involutions, real control; asserted by check_k3_astro_apery_lattice.py:71 (certificate verdict)"},
+   {"toolbox": "LATTICE.model.negative_models.level6_types[3, 3]", "certificate": "k3_astro/certificates/K3_ASTRO_APERY_LATTICE.json",
+    "key": "verdict", "compare": "negative_model_real", "level": 6, "note": "review fix 2026-12-10: 0 intertwiners with W3-type involutions, real control; asserted by check_k3_astro_apery_lattice.py:71 (certificate verdict)"},
+   {"toolbox": "OPERATOR.integrality.template.order_n.verdict", "certificate": "k3_astro/certificates/K3_ASTRO_INTEGRALITY.json",
+    "key": "instances.K3_no2_Apery.order3.verdict", "compare": "string", "note": "PASS(N) string"},
+   {"toolbox": "OPERATOR.integrality.template.partner.first_nonintegral_index", "certificate": "k3_astro/certificates/K3_ASTRO_INTEGRALITY.json",
+    "key": "instances.K3_no2_Apery.partner.first_nonintegral_index", "compare": "eq", "note": "sym² partner, u0 = 1"},
+   {"toolbox": "OPERATOR.integrality.template.partner.value_there", "certificate": "k3_astro/certificates/K3_ASTRO_INTEGRALITY.json",
+    "key": "instances.K3_no2_Apery.partner.value_there", "compare": "eq", "note": "sym² partner, u0 = 1"},
+   {"toolbox": "LATTICE.model.index_in_T", "certificate": "k3_astro/certificates/K3_ASTRO_ORBIT_LATTICE_MODEL.json",
+    "key": "levels.6.groups[atkin_lehner_added=[6]].index_in_T", "compare": "eq", "level": 6, "note": "model table Γ0(6)+6 index in T_6, level 6"}
+  ]
+ }
+}
